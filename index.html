@@ -2984,7 +2984,7 @@ function normalizeData(data, options = {}) {
   for (const key of ["dingpen", "huangyou"]) {
     imageMaps[key] = new Map();
     for (const img of data[key].images || []) {
-      if (img.alt & img.src & !imageMaps[key].has(img.alt)) imageMaps[key].set(img.alt, img.src);
+      if (img.alt && img.src && !imageMaps[key].has(img.alt)) imageMaps[key].set(img.alt, img.src);
     }
     data[key].rows = data[key].rows.map((row) => ({
       ...row,
@@ -3302,7 +3302,7 @@ function platformBarChart(items) {
           const y = top + chartH - h;
           return `
             <rect class="bar-shadow" x="${x}" y="${y}" width="${barW}" height="${h}" rx="4"></rect>
-            <rect class="chart-clickable ${state.drilldown?.platform === item.name & !state.drilldown?.month ? "active" : ""}" x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${PLATFORM_COLORS[item.name] || "#6366f1"}" onclick='selectPlatform(${jsArg(item.name)})'></rect>
+            <rect class="chart-clickable ${state.drilldown?.platform === item.name && !state.drilldown?.month ? "active" : ""}" x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${PLATFORM_COLORS[item.name] || "#6366f1"}" onclick='selectPlatform(${jsArg(item.name)})'></rect>
             <text class="bar-value" x="${x + barW / 2}" y="${y - 7}" text-anchor="middle">${item.count}</text>
             <text class="x-label chart-label-clickable" x="${x + barW / 2}" y="${height - 22}" text-anchor="middle" onclick='selectPlatform(${jsArg(item.name)})'>${escapeHtml(item.name)}</text>
           `;
@@ -3341,7 +3341,7 @@ function trendLineChart(months) {
       <path class="exposure-area" d="${areaPath}"></path>
       <path class="trend-line exposure-line" d="${exposurePath}"></path>
       <path class="trend-line count-line" d="${countPath}"></path>
-      ${exposurePoints.map(([px, py], index) => `<circle class="point exposure-point chart-clickable ${state.drilldown?.month === ordered[index].name & !state.drilldown?.platform ? "active" : ""}" cx="${px}" cy="${py}" r="5" onclick='selectTrendMonth(${jsArg(ordered[index].name)})'></circle>`).join("")}
+      ${exposurePoints.map(([px, py], index) => `<circle class="point exposure-point chart-clickable ${state.drilldown?.month === ordered[index].name && !state.drilldown?.platform ? "active" : ""}" cx="${px}" cy="${py}" r="5" onclick='selectTrendMonth(${jsArg(ordered[index].name)})'></circle>`).join("")}
       ${countPoints.map(([px, py], index) => `<circle class="point count-point chart-clickable" cx="${px}" cy="${py}" r="4" onclick='selectTrendMonth(${jsArg(ordered[index].name)})'></circle>`).join("")}
       ${ordered
         .map((item, index) => {
@@ -3431,7 +3431,7 @@ function monthlyPlatformChart(data) {
               if (!platform.exposure) return "";
               const h = Math.max(4, (platform.exposure / max) * chartH);
               yCursor -= h;
-              const active = state.drilldown?.month === month.name & state.drilldown?.platform === platform.name;
+              const active = state.drilldown?.month === month.name && state.drilldown?.platform === platform.name;
               return `<rect class="stack-segment chart-clickable ${active ? "active" : ""}" x="${x}" y="${yCursor}" width="${barW}" height="${h}" rx="2" fill="${MONTHLY_PLATFORM_COLORS[platform.name] || "#c4b5fd"}" onclick='selectMonthlyPlatform(${jsArg(month.name)}, ${jsArg(platform.name)})'><title>${escapeHtml(month.name)} · ${escapeHtml(platform.name)} · ${formatWan(platform.exposure)} · ${platform.count}条</title></rect>`;
             })
             .join("");
@@ -3490,7 +3490,7 @@ function drilldownItem(row) {
 }
 
 function drilldownTitle() {
-  if (state.drilldown?.month & state.drilldown?.platform) return `${state.drilldown.month} · ${state.drilldown.platform}`;
+  if (state.drilldown?.month && state.drilldown?.platform) return `${state.drilldown.month} · ${state.drilldown.platform}`;
   if (state.drilldown?.month) return `${state.drilldown.month}`;
   if (state.drilldown?.platform) return `${state.drilldown.platform}`;
   return "具体数据";
@@ -3595,14 +3595,14 @@ function filterRows(rows) {
   return rows.filter((row) => {
     const month = normalizedMonth(row);
     return (
-      contains(row.title, state.keyword) &
-      matches(row.platform, state.platform) &
-      matches(row.form, state.form) &
-      matches(row.account, state.account) &
-      matches(month, state.yearMonth) &
-      matches(row.shell, state.shell) &
-      contains(row.topics, state.topic) &
-      contains(row.role, state.role) &
+      contains(row.title, state.keyword) &&
+      matches(row.platform, state.platform) &&
+      matches(row.form, state.form) &&
+      matches(row.account, state.account) &&
+      matches(month, state.yearMonth) &&
+      matches(row.shell, state.shell) &&
+      contains(row.topics, state.topic) &&
+      contains(row.role, state.role) &&
       contains(row.features, state.features)
     );
   });
@@ -3925,7 +3925,7 @@ function formatLikeShort(value) {
   const text = String(value || "");
   if (text.includes("万")) return text.replace("万", "w");
   const n = Number(text.replace(/,/g, ""));
-  if (Number.isFinite(n) & n >= 1000) return `${(n / 1000).toFixed(1)}k`;
+  if (Number.isFinite(n) && n >= 1000) return `${(n / 1000).toFixed(1)}k`;
   return text || "-";
 }
 
