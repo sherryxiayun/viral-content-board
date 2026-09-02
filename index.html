@@ -1,0 +1,4019 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>营销号爆款内容分享版</title>
+    <style>
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #1f2329;
+  --muted: #646a73;
+  --line: #e5e7eb;
+  --primary: #2563eb;
+  --rose: #e11d48;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Tahoma, "PingFang SC", "Microsoft Yahei", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  overflow: auto;
+}
+
+.home,
+.page {
+  width: min(1104px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 40px 0 56px;
+}
+
+.home-hero {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.home-hero h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  margin-top: 14px;
+  color: #94a3b8;
+  font-size: 14px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.category-card {
+  position: relative;
+  height: 144px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  color: #fff;
+  text-align: left;
+  box-shadow: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 42px rgba(71, 85, 105, 0.22);
+}
+
+.category-card h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 46px 32px;
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.category-card .arrow {
+  position: absolute;
+  right: 32px;
+  bottom: 28px;
+  z-index: 1;
+  font-size: 36px;
+  font-weight: 300;
+}
+
+.category-card::before,
+.category-card::after,
+.hero-band::before,
+.hero-band::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.category-card::before {
+  inset: 0;
+  border-radius: 0;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), transparent 55%);
+}
+
+.category-card::after {
+  width: 180px;
+  height: 180px;
+  right: -44px;
+  top: -54px;
+  background: rgba(255, 255, 255, 0.3);
+  filter: blur(42px);
+}
+
+.dingpen-bg {
+  background: linear-gradient(90deg, #38bdf8, #93c5fd, #c7d2fe);
+}
+
+.huangyou-bg {
+  background: linear-gradient(90deg, #fcd34d, #fef08a, #fed7aa);
+}
+
+.huangyou-bg h2,
+.huangyou-bg .arrow {
+  color: #fff;
+}
+
+.ranking-wrap {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+}
+
+.ranking-head {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 32px;
+  color: #fff;
+  background: linear-gradient(100deg, #ff4d88 0%, #fb7185 44%, #f472b6 100%);
+}
+
+.ranking-head::after {
+  content: "";
+  position: absolute;
+  right: -110px;
+  top: -120px;
+  width: 260px;
+  height: 260px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  filter: blur(34px);
+}
+
+.section-label {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.ranking-head h2 {
+  margin: 3px 0 0;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.top10-mark {
+  color: #fbbf24;
+  font-weight: 1000;
+  text-shadow: 0 2px 10px rgba(120, 53, 15, 0.24);
+}
+
+.ranking-head p {
+  margin: 6px 0 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+
+.ranking-list {
+  display: grid;
+  background: #fff;
+}
+
+.rank-row {
+  display: grid;
+  grid-template-columns: 48px 64px minmax(0, 1fr) minmax(220px, 270px) 172px;
+  align-items: center;
+  gap: 16px;
+  min-height: 96px;
+  padding: 16px 24px;
+  border-left: 4px solid transparent;
+  border-top: 1px solid #f1f5f9;
+  transition: background-color 160ms ease;
+}
+
+.rank-row:hover {
+  background: #f8fafc;
+}
+
+.rank-row.gold {
+  border-left-color: #f59e0b;
+  background: linear-gradient(90deg, #fffbeb, transparent);
+}
+
+.rank-row.silver {
+  border-left-color: #cbd5e1;
+  background: linear-gradient(90deg, #f8fafc, transparent);
+}
+
+.rank-row.bronze {
+  border-left-color: #fb923c;
+  background: linear-gradient(90deg, #fff7ed, transparent);
+}
+
+.rank-no {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.gold .rank-no {
+  background: #f59e0b;
+  color: #fff;
+}
+
+.silver .rank-no {
+  background: #94a3b8;
+  color: #fff;
+}
+
+.bronze .rank-no {
+  background: #fb923c;
+  color: #fff;
+}
+
+.thumb {
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e5e7eb;
+  flex: 0 0 auto;
+}
+
+.thumb.tall {
+  width: 56px;
+  height: 80px;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.rank-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pill.platform-kuaishou {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.pill.platform-xiaohongshu {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.pill.platform-douyin {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.pill.platform-wechat {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+.pill.platform-bilibili {
+  background: #fdf2f8;
+  color: #db2777;
+}
+
+.crew {
+  display: grid;
+  gap: 3px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.metrics {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.metric-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.metric-icon {
+  width: 15px;
+  height: 15px;
+  color: #94a3b8;
+  flex: 0 0 auto;
+}
+
+.metrics strong {
+  color: #0f172a;
+  font-size: 18px;
+}
+
+.metrics .like-number {
+  color: #475569;
+  font-size: 14px;
+}
+
+.page {
+  width: min(1200px, calc(100vw - 32px));
+  padding-top: 24px;
+}
+
+.hero-band {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  color: #fff;
+  margin-bottom: 24px;
+}
+
+.hero-band::before {
+  inset: 0;
+  border-radius: 0;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), transparent 55%);
+}
+
+.hero-band::after {
+  width: 260px;
+  height: 260px;
+  right: -64px;
+  top: -72px;
+  background: rgba(255, 255, 255, 0.28);
+  filter: blur(64px);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 32px;
+}
+
+.hero-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.back-btn,
+.sync-btn,
+.add-btn,
+.ghost-btn,
+.danger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 34px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  padding: 7px 13px;
+  background: #fff;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+.back-btn {
+  width: 38px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.28);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.back-btn:hover,
+.sync-btn:hover,
+.add-btn:hover,
+.ghost-btn:hover,
+.danger-btn:hover {
+  transform: translateY(-1px);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.sync-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+
+.add-btn {
+  color: #2563eb;
+  box-shadow: 0 10px 22px rgba(59, 130, 246, 0.25);
+}
+
+.hero-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.hero-title h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.hero-title span {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hero-band.huangyou-bg {
+  color: #78350f;
+}
+
+.hero-band.huangyou-bg .back-btn {
+  background: rgba(120, 53, 15, 0.12);
+  color: #78350f;
+}
+
+.hero-band.huangyou-bg .sync-btn {
+  color: #78350f;
+  border-color: rgba(120, 53, 15, 0.18);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.hero-band.huangyou-bg .add-btn {
+  color: #fff;
+  background: #d97706;
+  box-shadow: 0 10px 22px rgba(217, 119, 6, 0.28);
+}
+
+.hero-band.huangyou-bg .hero-mini,
+.hero-band.huangyou-bg .hero-title span {
+  color: rgba(120, 53, 15, 0.65);
+}
+
+.detail-ranking {
+  margin-bottom: 24px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+}
+
+.card-head {
+  padding: 22px 24px 12px;
+}
+
+.card-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  color: #0f172a;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.card-title strong {
+  color: var(--primary);
+  font-size: 26px;
+}
+
+.card-subtitle {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.card-body {
+  padding: 10px 24px 24px;
+}
+
+.bar-list,
+.scene-grid,
+.trend-bars {
+  display: grid;
+  gap: 12px;
+}
+
+.bar-item {
+  display: grid;
+  gap: 6px;
+}
+
+.bar-top {
+  display: flex;
+  justify-content: space-between;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.bar-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3b82f6, #38bdf8);
+}
+
+.trend-bars {
+  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+  align-items: end;
+  min-height: 180px;
+}
+
+.trend-item {
+  display: grid;
+  align-items: end;
+  gap: 8px;
+  height: 170px;
+}
+
+.trend-bar {
+  min-height: 12px;
+  border-radius: 8px 8px 2px 2px;
+  background: linear-gradient(180deg, #60a5fa, #2563eb);
+}
+
+.trend-label {
+  color: #64748b;
+  font-size: 11px;
+  text-align: center;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  min-height: 280px;
+  overflow: visible;
+}
+
+.platform-chart,
+.trend-chart,
+.monthly-platform-chart {
+  height: 300px;
+}
+
+.monthly-platform-chart {
+  height: 360px;
+}
+
+.topic-chart {
+  min-height: 280px;
+}
+
+.grid-line {
+  stroke: #eef2f7;
+  stroke-width: 1;
+}
+
+.axis-name,
+.y-label,
+.x-label,
+.legend text,
+.topic-label,
+.topic-value {
+  fill: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.axis-name {
+  fill: #94a3b8;
+  font-size: 11px;
+}
+
+.bar-shadow {
+  fill: rgba(15, 23, 42, 0.05);
+  transform: translate(2px, 2px);
+}
+
+.bar-value {
+  fill: #334155;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.chart-clickable,
+.chart-label-clickable {
+  cursor: pointer;
+}
+
+.chart-clickable {
+  transition: opacity 150ms ease, stroke-width 150ms ease;
+}
+
+.chart-clickable:hover {
+  opacity: 0.78;
+}
+
+.chart-clickable.active {
+  stroke: #111827;
+  stroke-width: 2.5;
+}
+
+.exposure-area {
+  fill: #6366f1;
+  opacity: 0.16;
+}
+
+.trend-line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.exposure-line {
+  stroke: #6366f1;
+}
+
+.count-line {
+  stroke: #f59e0b;
+}
+
+.point {
+  fill: #fff;
+  stroke-width: 2;
+}
+
+.exposure-point {
+  stroke: #6366f1;
+}
+
+.count-point {
+  stroke: #f59e0b;
+}
+
+.topic-track {
+  fill: #f1f5f9;
+}
+
+.topic-bar {
+  fill: #6366f1;
+}
+
+.empty-chart {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.monthly-card,
+.drilldown-card {
+  margin-bottom: 24px;
+}
+
+.monthly-legend text {
+  fill: #475569;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stack-segment {
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 1;
+}
+
+.drilldown-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.drilldown-list {
+  display: grid;
+  gap: 10px;
+}
+
+.drilldown-item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 140px;
+  align-items: center;
+  gap: 14px;
+  min-height: 78px;
+  padding: 10px 12px;
+  border: 1px solid #eef2f7;
+  border-radius: 8px;
+  background: #fff;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.drilldown-item:hover {
+  border-color: #dbeafe;
+  background: #f8fafc;
+}
+
+.drilldown-main {
+  min-width: 0;
+}
+
+.scene-section {
+  margin-top: 24px;
+}
+
+.scene-grid {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.scene-card {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fff, #f8fafc);
+}
+
+.scene-name {
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.scene-meta,
+.mini-stats {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.scene-total {
+  margin-top: 4px;
+  color: #2563eb;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.scene-feature {
+  margin-top: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.table-card {
+  margin-top: 24px;
+  overflow: visible;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  overflow: visible;
+}
+
+.filter-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.filter-menu {
+  position: relative;
+  z-index: 3;
+}
+
+.filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 0 14px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.filter-toggle.active {
+  border-color: #f9a8d4;
+  color: #be185d;
+  background: #fff1f2;
+}
+
+.button-icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+
+.filter-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  display: none;
+  width: min(620px, calc(100vw - 48px));
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  padding: 14px;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
+}
+
+.filter-popover.open {
+  display: grid;
+  gap: 12px;
+}
+
+.filter-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.search {
+  width: 100%;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #fff;
+}
+
+.filter-select {
+  width: 100%;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 10px;
+  background: #fff;
+  color: #334155;
+}
+
+.ghost-btn {
+  border-color: var(--line);
+  background: #fff;
+  color: #334155;
+  box-shadow: none;
+}
+
+.danger-btn {
+  background: transparent;
+  color: #dc2626;
+  padding: 4px 6px;
+}
+
+.table-scroll {
+  overflow: auto;
+  max-height: 560px;
+  border-top: 1px solid var(--line);
+}
+
+table {
+  width: 1800px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #eef2f7;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fff;
+  color: #64748b;
+  font-weight: 800;
+}
+
+td {
+  color: #334155;
+}
+
+th:nth-child(11),
+td:nth-child(11) {
+  min-width: 170px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.cell-title {
+  display: block;
+  max-width: 260px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+
+.view-link {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.like-cell {
+  color: #e11d48;
+  font-weight: 800;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 24px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.page-btn {
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: #334155;
+}
+
+.page-btn.active {
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 900;
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.42);
+}
+
+.modal-mask.open {
+  display: grid;
+}
+
+.modal {
+  width: min(780px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.modal-head,
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-actions {
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
+
+.modal h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 24px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.field input {
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 10px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  top: 24px;
+  z-index: 20;
+  max-width: min(520px, calc(100vw - 32px));
+  transform: translate(-50%, -14px);
+  opacity: 0;
+  pointer-events: none;
+  border: 1px solid #dee0e3;
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px 16px;
+  color: #1f2329;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 900px) {
+  .category-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rank-row {
+    grid-template-columns: 34px 56px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+
+  .rank-row .crew {
+    grid-column: 3;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .rank-row .metrics {
+    grid-column: 3;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .hero-content {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filter-row {
+    align-items: stretch;
+  }
+
+  .filter-menu {
+    width: 100%;
+  }
+
+  .filter-toggle {
+    width: 100%;
+  }
+
+  .filter-popover {
+    left: 0;
+    right: auto;
+    width: 100%;
+  }
+
+  .filter-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .drilldown-item {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+
+  .drilldown-item .metrics {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+
+  .drilldown-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .home,
+  .page {
+    width: min(100vw - 24px, 760px);
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .home-hero h1 {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+  }
+
+  .category-card {
+    height: 112px;
+  }
+
+  .category-card h2 {
+    padding: 34px 24px;
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .ranking-head,
+  .hero-content,
+  .card-head,
+  .card-body,
+  .pagination {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .rank-row {
+    padding: 14px 16px;
+  }
+
+  .rank-title {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .crew {
+    font-size: 11px;
+  }
+
+  .metrics strong {
+    font-size: 16px;
+  }
+
+  .metrics .like-number {
+    font-size: 13px;
+  }
+
+  .scene-card {
+    grid-template-columns: 54px minmax(0, 1fr);
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <script>
+      window.__STATIC_SHARE__ = true;
+      window.__VIRAL_DATA__ = {
+  "homeText": "营销号爆款内容分析系统\n\nVIRAL CONTENT ANALYTICS\n\n定喷\n→\n黄油散粉\n→\nOVERALL RANKING\n总榜单\n\n全品类爆款排行 TOP10\n\n1\n\n不爱你的人上吊都以为你在荡秋千#柏瑞美 #职场发疯文学 #抽象\n\n定喷\n快手\n编导\n雯琪\n剪辑\n小何\n演绎\n小何、雯琪、海旭、小夏\n763.9w\n26.4w\n2\n\n喷定喷睡着\n\n定喷\n小红书\n编导\n雯琪\n剪辑\n小何\n演绎\n雯琪\n661.5w\n9.9w\n3\n\n网约车有自己的谐音梗\n\n定喷\n小红书\n编导\n雯琪\n剪辑\n小何\n演绎\n小何、雯琪\n571.5w\n3.6w\n4\n\n驾驶圈有自己的谐音梗 玄学\n\n定喷\n快手\n编导\n雯琪\n剪辑\n小何\n演绎\n小何、雯琪\n415.0w\n8.1w\n5\n\n评论区：姐，我真不是那挑事的人哈\n\n定喷\n快手\n编导\n雯琪\n剪辑\n小何\n演绎\n小何\n394.4w\n14.2w\n6\n\n网约车有自己的谐音梗\n\n定喷\n抖音\n编导\n雯琪\n剪辑\n小何\n演绎\n小何、雯琪\n354.9w\n3.7k\n7\n\n老板：第一次见做好事被迫匿名的！#柏瑞美 #万万想不到 #搞笑\n\n定喷\n快手\n编导\n雯琪\n剪辑\n小何\n演绎\n—\n345.2w\n27.4w\n8\n\n评论区：姐，我真不是那挑事的人哈\n\n定喷\n小红书\n编导\n雯琪\n剪辑\n小何\n演绎\n小何\n190.0w\n9.4w\n9\n\n品牌：和你们这些天赋型选手亲了！ #柏瑞美 #抽象 #玩梗\n\n定喷\n视频号\n编导\n雯琪\n剪辑\n小何\n演绎\n君君、雯琪\n170.1w\n12.0w\n10\n\n品牌：这才是真正的绝望\n\n定喷\n快手\n编导\n雯琪\n剪辑\n小何\n演绎\n雯琪\n160.1w\n3.3w",
+  "dingpen": {
+    "category": "dingpen",
+    "overviewText": "VIRAL CONTENT ANALYTICS\n定喷\n爆款内容分析\n从飞书同步\n新增内容\nHOT RANKING\n爆款排行榜 TOP10\n\n按曝光量排名 · 实时追踪爆款内容\n\n1\n不爱你的人上吊都以为你在荡秋千#柏瑞美 #职场发疯文学 #抽象\n快手\n公司/品牌\n编导\n雯琪\n剪辑\n小何\n演绎\n小何、雯琪、海旭、小夏\n763.9w\n26.4w\n2\n喷定喷睡着\n小红书\n错位\n编导\n雯琪\n剪辑\n小何\n演绎\n雯琪\n661.5w\n9.9w\n3\n网约车有自己的谐音梗\n小红书\n错位\n编导\n雯琪\n剪辑\n小何\n演绎\n小何、雯琪\n571.5w\n3.6w\n4\n驾驶圈有自己的谐音梗 玄学\n快手\n错位\n编导\n雯琪\n剪辑\n小何\n演绎\n小何、雯琪\n415.0w\n8.1w\n5\n评论区：姐，我真不是那挑事的人哈\n快手\n错位\n编导\n雯琪\n剪辑\n小何\n演绎\n小何\n394.4w\n14.2w\n6\n网约车有自己的谐音梗\n抖音\n错位\n编导\n雯琪\n剪辑\n小何\n演绎\n小何、雯琪\n354.9w\n3.7k\n7\n老板：第一次见做好事被迫匿名的！#柏瑞美 #万万想不到 #搞笑\n快手\n公司/品牌\n编导\n雯琪\n剪辑\n小何\n演绎\n—\n345.2w\n27.4w\n8\n评论区：姐，我真不是那挑事的人哈\n小红书\n错位\n编导\n雯琪\n剪辑\n小何\n演绎\n小何\n190.0w\n9.4w\n9\n品牌：和你们这些天赋型选手亲了！ #柏瑞美 #抽象 #玩梗\n视频号\n销售\n编导\n雯琪\n剪辑\n小何\n演绎\n君君、雯琪\n170.1w\n12.0w\n10\n品牌：这才是真正的绝望\n快手\n错位\n编导\n雯琪\n剪辑\n小何\n演绎\n雯琪\n160.1w\n3.3w\n平台爆文分布\n59\n条\n\n总曝光 6935.9万 · 总点赞 271.1万\n\n爆款趋势\n热门主题\n热门场景\n\n错位\n\n25 条内容\n\n3965.1w\n总曝光\n\n喷定喷睡着\n\n661.5w\n9.9w\n小红书\n\n公司/品牌\n\n3 条内容\n\n1149.0w\n总曝光\n\n不爱你的人上吊都以为你在荡秋千#柏瑞美 #职场发疯文学 #抽象\n\n763.9w\n26.4w\n快手\n\n招聘\n\n12 条内容\n\n626.5w\n总曝光\n\n这下真的是靠实力抽象了\n\n107.6w\n3.9w\n小红书\n\n销售\n\n5 条内容\n\n505.9w\n总曝光\n\n品牌：和你们这些天赋型选手亲了！ #柏瑞美 #抽象 #玩梗\n\n170.1w\n12.0w\n视频号\n\n直播\n\n6 条内容\n\n313.4w\n总曝光\n\n疑似朵拉直播，出现人传人现象\n\n149.5w\n13.5w\n小红书\n\n产品交易\n\n6 条内容\n\n261.4w\n总曝光\n\n原来闲鱼才是真正的误闯天家#柏瑞美 #闲鱼 #误会\n\n89.1w\n1.3w\n快手\n\n热点\n\n2 条内容\n\n114.5w\n总曝光\n\n柏瑞美关系户追着网友杀\n\n87.8w\n2.7w\n抖音\n内容列表\n筛选\n平台\t内容标题\t链接\t发布日期\t\n曝光\n\t点赞\t账号\t形式\t编导\t剪辑\t主要演绎人员\t\n大场景\n\t主题\t结构\t人设角色\t操作\n平台\n\t\n内容标题\n\t\n链接\n\t\n发布日期\n\t\n曝光\n\t\n点赞\n\t\n账号\n\t\n形式\n\t\n编导\n\t\n剪辑\n\t\n主要演绎人员\n\t\n大场景\n\t\n主题\n\t\n结构\n\t\n人设角色\n\t\n操作\n\n\n快手\n\t\n不爱你的人上吊都以为你在荡秋千#柏瑞美 #职场发疯文学 #抽象\n\t查看\t2026-07-01\t763.9万\t\n26.4万\n\t营销号\t自制\t雯琪\t小何\t小何、雯琪、海旭、小夏\t公司/品牌\t\n\t\n\t\t\n编辑\n删除\n\n\n小红书\n\t\n喷定喷睡着\n\t查看\t2025-06-01\t661.5万\t\n9.9万\n\t小号\t复刻\t雯琪\t小何\t雯琪\t错位\t\n\t\n\t\t\n编辑\n删除\n\n\n小红书\n\t\n网约车有自己的谐音梗\n\t查看\t2025-06-01\t571.5万\t\n3.6万\n\t小号\t自制\t雯琪\t小何\t小何、雯琪\t错位\t\n\t\n\t\t\n编辑\n删除\n\n\n快手\n\t\n驾驶圈有自己的谐音梗 玄学\n\t查看\t2025-06-01\t415.0万\t\n8.1万\n\t营销号\t自制\t雯琪\t小何\t小何、雯琪\t错位\t\n\t\n\t\t\n编辑\n删除\n\n\n快手\n\t\n评论区：姐，我真不是那挑事的人哈\n\t查看\t2026-06-01\t394.4万\t\n14.2万\n\t营销号\t自制\t雯琪\t小何\t小何\t错位\t\n\t\n\t\t\n编辑\n删除\n\n\n抖音\n\t\n网约车有自己的谐音梗\n\t查看\t2025-06-01\t354.9万\t\n3,673\n\t小号\t自制\t雯琪\t小何\t小何、雯琪\t错位\t\n\t\n\t\t\n编辑\n删除\n\n\n快手\n\t\n老板：第一次见做好事被迫匿名的！#柏瑞美 #万万想不到 #搞笑\n\t查看\t2026-07-01\t345.2万\t\n27.4万\n\t营销号\t自制\t雯琪\t小何\t-\t公司/品牌\t\n\t\n\t\t\n编辑\n删除\n\n\n小红书\n\t\n评论区：姐，我真不是那挑事的人哈\n\t查看\t2026-06-01\t190.0万\t\n9.4万\n\t营销号\t自制\t雯琪\t小何\t小何\t错位\t\n\t\n\t\t\n编辑\n删除\n\n\n视频号\n\t\n品牌：和你们这些天赋型选手亲了！ #柏瑞美 #抽象 #玩梗\n\t查看\t2025-08-01\t170.1万\t\n12.0万\n\t营销号\t复刻\t雯琪\t小何\t君君、雯琪\t销售\t\n\t\n\t\t\n编辑\n删除\n\n\n快手\n\t\n品牌：这才是真正的绝望\n\t查看\t2025-08-01\t160.1万\t\n3.3万\n\t营销号\t复刻\t雯琪\t小何\t雯琪\t错位\t\n\t\n\t\t\n编辑\n删除\n\n\n小红书\n\t\n疑似朵拉直播，出现人传人现象\n\t查看\t2026-06-01\t149.5万\t\n13.5万\n\t营销号\t复刻\t雯琪\t小何\t圆子\t直播\t\n\t\n\t\t\n编辑\n删除\n\n\n小红书\n\t\n安检员：刑啊，这可太刑了！\n\t查看\t2026-03-01\t139.5万\t\n6.8万\n\t营销号\t2改\t雯琪\t小何\t海旭\t错位\t\n\t\n\t\t\n编辑\n删除\n\n\n抖音\n\t\n品牌：和你们这些天赋型选手亲了！ #柏瑞美 #抽象 #玩梗\n\t查看\t2025-08-01\t123.7万\t\n6.8万\n\t营销号\t复刻\t雯琪\t小何\t君君、雯琪\t销售\t\n\t\n\t\t\n编辑\n删除\n\n\n视频号\n\t\n评论区：姐，我真不是那挑事的人哈\n\t查看\t2026-06-01\t114.9万\t\n2.4万\n\t营销号\t自制\t雯琪\t小何\t小何\t错位\t\n\t\n\t\t\n编辑\n删除\n\n\n小红书\n\t\n真是一场汗流浃背的误会啊\n\t查看\t2026-01-01\t110.5万\t\n3.1万\n\t营销号\t自制\t雯琪\t小何\t-\t错位\t\n\t\n\t\t\n编辑\n删除\n\n\n抖音\n\t\n评论区：姐，我真不是那挑事的人哈！\n\t查看\t2026-06-01\t109.5万\t\n3.0万\n\t营销号\t自制\t雯琪\t小何\t小何\t错位\t\n\t\n\t\t\n编辑\n删除\n\n\n小红书\n\t\n这下真的是靠实力抽象了\n\t查看\t2026-02-01\t107.6万\t\n3.9万\n\t营销号\t复刻\t雯琪\t小何\t-\t招聘\t\n\t\n\t\t\n编辑\n删除\n\n\n小红书\n\t\n当我妈问买这堆破棉花有什么用时…\n\t查看\t2025-10-01\t100.4万\t\n10.8万\n\t营销号\t自制\t雯琪\t小何\t-\t招聘\t\n\t\n\t\t\n编辑\n删除\n\n\n视频号\n\t\n柏瑞美：这辈子也算是鞠躬尽瘁了#柏瑞美#抽象#万万没想到\n\t查看\t2025-02-01\t99.0万\t\n4.4万\n\t营销号\t自制\t雯琪\t小何\t-\t错位\t\n\t\n\t\t\n编辑\n删除\n\n\n快手\n\t\n原来闲鱼才是真正的误闯天家#柏瑞美 #闲鱼 #误会\n\t查看\t2026-07-01\t89.1万\t\n1.3万\n\t营销号\t自制\t雯琪\t小何\t豆豆、雯琪\t产品交易\t\n\t\n\t\t\n编辑\n删除\n共 59 条\n1\n2\n3\n20 条/页",
+    "images": [
+      {
+        "alt": "不爱你的人上吊都以为你在荡秋千#柏瑞美 #职场发疯文学 #抽象",
+        "h": 80,
+        "naturalHeight": 640,
+        "naturalWidth": 360,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874475436761370.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 56,
+        "x": 92,
+        "y": 297
+      },
+      {
+        "alt": "喷定喷睡着",
+        "h": 80,
+        "naturalHeight": 780,
+        "naturalWidth": 586,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872064988740679.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 56,
+        "x": 92,
+        "y": 405
+      },
+      {
+        "alt": "网约车有自己的谐音梗",
+        "h": 80,
+        "naturalHeight": 780,
+        "naturalWidth": 586,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872065443074074.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 56,
+        "x": 92,
+        "y": 513
+      },
+      {
+        "alt": "驾驶圈有自己的谐音梗 玄学",
+        "h": 80,
+        "naturalHeight": 640,
+        "naturalWidth": 360,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872058230835481.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 56,
+        "x": 92,
+        "y": 621
+      },
+      {
+        "alt": "评论区：姐，我真不是那挑事的人哈",
+        "h": 80,
+        "naturalHeight": 640,
+        "naturalWidth": 360,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872059591221258.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 56,
+        "x": 92,
+        "y": 729
+      },
+      {
+        "alt": "网约车有自己的谐音梗",
+        "h": 80,
+        "naturalHeight": 960,
+        "naturalWidth": 540,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872061625061379.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 56,
+        "x": 92,
+        "y": 837
+      },
+      {
+        "alt": "老板：第一次见做好事被迫匿名的！#柏瑞美 #万万想不到 #搞笑",
+        "h": 80,
+        "naturalHeight": 640,
+        "naturalWidth": 360,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874475472578644.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 56,
+        "x": 92,
+        "y": 945
+      },
+      {
+        "alt": "评论区：姐，我真不是那挑事的人哈",
+        "h": 80,
+        "naturalHeight": 780,
+        "naturalWidth": 586,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872064984000618.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 56,
+        "x": 92,
+        "y": 1053
+      },
+      {
+        "alt": "品牌：和你们这些天赋型选手亲了！ #柏瑞美 #抽象 #玩梗",
+        "h": 80,
+        "naturalHeight": 720,
+        "naturalWidth": 540,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872060976492564.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 56,
+        "x": 92,
+        "y": 1161
+      },
+      {
+        "alt": "品牌：这才是真正的绝望",
+        "h": 80,
+        "naturalHeight": 640,
+        "naturalWidth": 360,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872059585210521.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 56,
+        "x": 92,
+        "y": 1269
+      },
+      {
+        "alt": "喷定喷睡着",
+        "h": 64,
+        "naturalHeight": 780,
+        "naturalWidth": 586,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872064988740679.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 48,
+        "x": 70,
+        "y": 2431
+      },
+      {
+        "alt": "不爱你的人上吊都以为你在荡秋千#柏瑞美 #职场发疯文学 #抽象",
+        "h": 64,
+        "naturalHeight": 640,
+        "naturalWidth": 360,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874475436761370.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 48,
+        "x": 310,
+        "y": 2431
+      },
+      {
+        "alt": "这下真的是靠实力抽象了",
+        "h": 64,
+        "naturalHeight": 853,
+        "naturalWidth": 640,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872061106298948.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 48,
+        "x": 549,
+        "y": 2431
+      },
+      {
+        "alt": "品牌：和你们这些天赋型选手亲了！ #柏瑞美 #抽象 #玩梗",
+        "h": 64,
+        "naturalHeight": 720,
+        "naturalWidth": 540,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872060976492564.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 48,
+        "x": 789,
+        "y": 2431
+      },
+      {
+        "alt": "疑似朵拉直播，出现人传人现象",
+        "h": 64,
+        "naturalHeight": 780,
+        "naturalWidth": 586,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872064987868180.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 48,
+        "x": 1028,
+        "y": 2431
+      },
+      {
+        "alt": "原来闲鱼才是真正的误闯天家#柏瑞美 #闲鱼 #误会",
+        "h": 64,
+        "naturalHeight": 640,
+        "naturalWidth": 360,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874475468355802.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 48,
+        "x": 70,
+        "y": 2650
+      },
+      {
+        "alt": "柏瑞美关系户追着网友杀",
+        "h": 64,
+        "naturalHeight": 720,
+        "naturalWidth": 540,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872059697423433.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 48,
+        "x": 310,
+        "y": 2650
+      }
+    ],
+    "rows": [
+      {
+        "platform": "快手",
+        "title": "不爱你的人上吊都以为你在荡秋千#柏瑞美 #职场发疯文学 #抽象",
+        "videoUrl": "https://www.kuaishou.com/short-video/3xa2csfszvzx7ny?utm_source=video&utm_medium=video&utm_campaign=video",
+        "publishDate": "2026-07-01",
+        "exposure": "763.9万",
+        "likes": "26.4万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "小何、雯琪、海旭、小夏",
+        "shell": "公司/品牌",
+        "topics": "公司趣事：防水测评员",
+        "features": "沉浸式",
+        "role": "防水测评员",
+        "category": "dingpen",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874475436761370.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "小红书",
+        "title": "喷定喷睡着",
+        "videoUrl": "http://xhslink.com/o/2ppA3JSrRW2",
+        "publishDate": "2025-06-01",
+        "exposure": "661.5万",
+        "likes": "9.9万",
+        "account": "小号",
+        "form": "复刻",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "雯琪",
+        "shell": "错位",
+        "topics": "不正经用法：办公室道具",
+        "features": "沉浸式",
+        "role": "",
+        "category": "dingpen",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872064988740679.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "小红书",
+        "title": "网约车有自己的谐音梗",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/683ff0d1000000002001d2d3",
+        "publishDate": "2025-06-01",
+        "exposure": "571.5万",
+        "likes": "3.6万",
+        "account": "小号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "小何、雯琪",
+        "shell": "错位",
+        "topics": "不正经用法：开车防蹭",
+        "features": "沉浸式",
+        "role": "",
+        "category": "dingpen",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872065443074074.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "快手",
+        "title": "驾驶圈有自己的谐音梗 玄学",
+        "videoUrl": "https://v.kuaishou.com/7Dp7kUun",
+        "publishDate": "2025-06-01",
+        "exposure": "415.0万",
+        "likes": "8.1万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "小何、雯琪",
+        "shell": "错位",
+        "topics": "不正经用法：开车防蹭",
+        "features": "沉浸式",
+        "role": "",
+        "category": "dingpen",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872058230835481.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "快手",
+        "title": "评论区：姐，我真不是那挑事的人哈",
+        "videoUrl": "https://www.kuaishou.com/f/X3Vax6fLhuE51Rg",
+        "publishDate": "2026-06-01",
+        "exposure": "394.4万",
+        "likes": "14.2万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "小何",
+        "shell": "错位",
+        "topics": "误会现场：产品功效、不正经用法：开车防蹭",
+        "features": "对话流：评论区、完整剧情流",
+        "role": "",
+        "category": "dingpen",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872059591221258.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "抖音",
+        "title": "网约车有自己的谐音梗",
+        "videoUrl": "https://creator.douyin.com/creator-micro/work-management/work-detail/7511986819770567996?enter_from=content",
+        "publishDate": "2025-06-01",
+        "exposure": "354.9万",
+        "likes": "3,673",
+        "account": "小号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "小何、雯琪",
+        "shell": "错位",
+        "topics": "不正经用法：开车防蹭",
+        "features": "沉浸式",
+        "role": "",
+        "category": "dingpen",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872065443074074.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "快手",
+        "title": "老板：第一次见做好事被迫匿名的！#柏瑞美 #万万想不到 #搞笑",
+        "videoUrl": "https://www.kuaishou.com/short-video/3xa7saaeuyeb5my?utm_source=video&utm_medium=video&utm_campaign=video",
+        "publishDate": "2026-07-01",
+        "exposure": "345.2万",
+        "likes": "27.4万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "",
+        "shell": "公司/品牌",
+        "topics": "品牌趣事：福利官发福利",
+        "features": "剧情流",
+        "role": "福利官",
+        "category": "dingpen",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874475472578644.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "小红书",
+        "title": "评论区：姐，我真不是那挑事的人哈",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/6a22a71900000000210164a1",
+        "publishDate": "2026-06-01",
+        "exposure": "190.0万",
+        "likes": "9.4万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "小何",
+        "shell": "错位",
+        "topics": "误会现场：产品功效、不正经用法：开车防蹭",
+        "features": "对话流：评论区、完整剧情流",
+        "role": "",
+        "category": "dingpen",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872059591221258.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "视频号",
+        "title": "品牌：和你们这些天赋型选手亲了！ #柏瑞美 #抽象 #玩梗",
+        "videoUrl": "https://weixin.qq.com/sph/AElCudjIV",
+        "publishDate": "2025-08-01",
+        "exposure": "170.1万",
+        "likes": "12.0万",
+        "account": "营销号",
+        "form": "复刻",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "君君、雯琪",
+        "shell": "销售",
+        "topics": "销冠：民间销冠、不正经用法：集锦",
+        "features": "沉浸式",
+        "role": "销冠",
+        "category": "dingpen",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872060976492564.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "快手",
+        "title": "品牌：这才是真正的绝望",
+        "videoUrl": "https://www.kuaishou.com/short-video/3xieyx8886te9ec?utm_source=video&utm_medium=video&utm_campaign=video",
+        "publishDate": "2025-08-01",
+        "exposure": "160.1万",
+        "likes": "3.3万",
+        "account": "营销号",
+        "form": "复刻",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "雯琪",
+        "shell": "错位",
+        "topics": "误会现场：产品功效",
+        "features": "完整剧情流",
+        "role": "",
+        "category": "dingpen",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872059585210521.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "小红书",
+        "title": "疑似朵拉直播，出现人传人现象",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/6a29114a000000000702b70e",
+        "publishDate": "2026-06-01",
+        "exposure": "149.5万",
+        "likes": "13.5万",
+        "account": "营销号",
+        "form": "复刻",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "圆子",
+        "shell": "直播",
+        "topics": "直播间现场：带货",
+        "features": "沉浸式",
+        "role": "主播",
+        "category": "dingpen",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872064987868180.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "小红书",
+        "title": "安检员：刑啊，这可太刑了！",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/69a6a991000000001a02e184",
+        "publishDate": "2026-03-01",
+        "exposure": "139.5万",
+        "likes": "6.8万",
+        "account": "营销号",
+        "form": "2改",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "海旭",
+        "shell": "错位",
+        "topics": "误会现场：产品包装",
+        "features": "完整剧情流",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "抖音",
+        "title": "品牌：和你们这些天赋型选手亲了！ #柏瑞美 #抽象 #玩梗",
+        "videoUrl": "https://v.douyin.com/0VIQsf6hCAE/",
+        "publishDate": "2025-08-01",
+        "exposure": "123.7万",
+        "likes": "6.8万",
+        "account": "营销号",
+        "form": "复刻",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "君君、雯琪",
+        "shell": "销售",
+        "topics": "销冠：民间销冠、不正经用法：集锦",
+        "features": "沉浸式",
+        "role": "销冠",
+        "category": "dingpen",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872060976492564.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "视频号",
+        "title": "评论区：姐，我真不是那挑事的人哈",
+        "videoUrl": "https://weixin.qq.com/sph/AT1zM0FU4d",
+        "publishDate": "2026-06-01",
+        "exposure": "114.9万",
+        "likes": "2.4万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "小何",
+        "shell": "错位",
+        "topics": "误会现场：产品功效、不正经用法：开车防蹭",
+        "features": "对话流：评论区、完整剧情流",
+        "role": "",
+        "category": "dingpen",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872059591221258.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "小红书",
+        "title": "真是一场汗流浃背的误会啊",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/69788d8a000000002800b523",
+        "publishDate": "2026-01-01",
+        "exposure": "110.5万",
+        "likes": "3.1万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "",
+        "shell": "错位",
+        "topics": "误会现场：产品包装",
+        "features": "完整剧情流",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "抖音",
+        "title": "评论区：姐，我真不是那挑事的人哈！",
+        "videoUrl": "https://v.douyin.com/dWAvmclVUnQ/",
+        "publishDate": "2026-06-01",
+        "exposure": "109.5万",
+        "likes": "3.0万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "小何",
+        "shell": "错位",
+        "topics": "误会现场：产品功效、不正经用法：开车防蹭",
+        "features": "对话流：评论区、完整剧情流",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "这下真的是靠实力抽象了",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/698c5210000000001a021582",
+        "publishDate": "2026-02-01",
+        "exposure": "107.6万",
+        "likes": "3.9万",
+        "account": "营销号",
+        "form": "复刻",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "",
+        "shell": "招聘",
+        "topics": "不正经用法：集锦",
+        "features": "高密集信息轰炸",
+        "role": "",
+        "category": "dingpen",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872061106298948.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "小红书",
+        "title": "当我妈问买这堆破棉花有什么用时…",
+        "videoUrl": "http://xhslink.com/o/6kvLo8AUXDM",
+        "publishDate": "2025-10-01",
+        "exposure": "100.4万",
+        "likes": "10.8万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "",
+        "shell": "招聘",
+        "topics": "招聘：品牌正式岗位",
+        "features": "完整剧情流",
+        "role": "联名专员",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "视频号",
+        "title": "柏瑞美：这辈子也算是鞠躬尽瘁了#柏瑞美#抽象#万万没想到",
+        "videoUrl": "https://weixin.qq.com/sph/AADebpsBw",
+        "publishDate": "2025-02-01",
+        "exposure": "99.0万",
+        "likes": "4.4万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "",
+        "shell": "错位",
+        "topics": "不正经用法：防指纹",
+        "features": "完整剧情流、帖子爆料",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "快手",
+        "title": "原来闲鱼才是真正的误闯天家#柏瑞美 #闲鱼 #误会",
+        "videoUrl": "https://www.kuaishou.com/short-video/3xkidchwvt8hdgw?utm_source=video&utm_medium=video&utm_campaign=video",
+        "publishDate": "2026-07-01",
+        "exposure": "89.1万",
+        "likes": "1.3万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "豆豆、雯琪",
+        "shell": "产品交易",
+        "topics": "产品交易现场：咸鱼",
+        "features": "沉浸式",
+        "role": "",
+        "category": "dingpen",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874475468355802.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "抖音",
+        "title": "柏瑞美关系户追着网友杀",
+        "videoUrl": "https://v.douyin.com/zn6UXEOiVIA/",
+        "publishDate": "2025-07-01",
+        "exposure": "87.8万",
+        "likes": "2.7万",
+        "account": "营销号",
+        "form": "复刻",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "",
+        "shell": "热点",
+        "topics": "热点、热梗、账号联动",
+        "features": "对话流：评论区",
+        "role": "",
+        "category": "dingpen",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872059697423433.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "小红书",
+        "title": "没有上电视的兴奋，只有对工作的渴望",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/69f07ded000000001e00e663",
+        "publishDate": "2026-04-01",
+        "exposure": "85.7万",
+        "likes": "2.2万",
+        "account": "营销号",
+        "form": "复刻",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "强子、雯琪、小夏",
+        "shell": "销售",
+        "topics": "销售推销",
+        "features": "沉浸式",
+        "role": "肌肉男、销冠",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "当老板发现你在睡觉，但你已经有了十全的应对",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/68ca8a850000000013005bb5",
+        "publishDate": "2025-09-01",
+        "exposure": "81.1万",
+        "likes": "1,326",
+        "account": "小号",
+        "form": "复刻",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "雯琪、海旭、小夏",
+        "shell": "错位",
+        "topics": "不正经用法",
+        "features": "沉浸式",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "快手",
+        "title": "再怎么努力搞抽象也比不过天赋型选手#柏瑞美 #万万没想到 #抽象广告",
+        "videoUrl": "https://www.kuaishou.com/f/X4IuDYGq8GGc1gy",
+        "publishDate": "2025-12-01",
+        "exposure": "79.8万",
+        "likes": "2.2万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "",
+        "shell": "错位",
+        "topics": "误会现场：产品名称",
+        "features": "对话流：评论区、帖子爆料",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "以为是销冠，没想到是路人",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/6985c07e000000001a023899",
+        "publishDate": "2026-02-01",
+        "exposure": "74.7万",
+        "likes": "8.7万",
+        "account": "营销号",
+        "form": "2改",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "雯琪",
+        "shell": "销售",
+        "topics": "销冠：民间销冠、不正经用法：集锦",
+        "features": "完整剧情流",
+        "role": "销冠",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "（用错假货）男朋友是轻度智障怎么办",
+        "videoUrl": "https://www.xiaohongshu.com/explore/68d90b940000000013005e83",
+        "publishDate": "2025-09-01",
+        "exposure": "74.5万",
+        "likes": "1.9万",
+        "account": "小号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "小何、雯琪",
+        "shell": "错位",
+        "topics": "误会现场：产品包装",
+        "features": "沉浸式",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "快手",
+        "title": "仗打完了你知道发枪了#柏瑞美 #查分 #内容过于真实",
+        "videoUrl": "https://www.kuaishou.com/short-video/3xmteiag8jm4jrw?utm_source=video&utm_medium=video&utm_campaign=video",
+        "publishDate": "2026-07-01",
+        "exposure": "73.2万",
+        "likes": "6.0万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "大文、雯琪",
+        "shell": "错位",
+        "topics": "不正经用法：定分喷雾",
+        "features": "沉浸式",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "抖音",
+        "title": "坏了！这下真招到有本事的了！#柏瑞美 #抽象 #00后整顿职场",
+        "videoUrl": "https://v.douyin.com/YCQgXv-wGgw/",
+        "publishDate": "2024-10-01",
+        "exposure": "68.7万",
+        "likes": "1.4万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "",
+        "shell": "招聘",
+        "topics": "招聘：品牌正式岗位",
+        "features": "完整剧情流",
+        "role": "活动策划",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "果然销冠在哪里都是销冠",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/6960d229000000001a03069e",
+        "publishDate": "2026-01-01",
+        "exposure": "66.8万",
+        "likes": "1.2万",
+        "account": "营销号",
+        "form": "复刻",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "凯撒",
+        "shell": "直播",
+        "topics": "直播间现场：带货",
+        "features": "沉浸式",
+        "role": "主播：机智型",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "快手",
+        "title": "极限场景测评员：现场面试",
+        "videoUrl": "https://www.kuaishou.com/short-video/3xwhzt7ra78bniy?utm_source=video&utm_medium=video&utm_campaign=video",
+        "publishDate": "2025-03-01",
+        "exposure": "66.5万",
+        "likes": "5.5万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "雯琪、小夏",
+        "shell": "招聘",
+        "topics": "招聘：品牌正式岗位",
+        "features": "沉浸式",
+        "role": "极限场景测评员",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "测评员测试产品被误会",
+        "videoUrl": "http://xhslink.com/o/AiTW97OO1Eg",
+        "publishDate": "2025-07-01",
+        "exposure": "63.7万",
+        "likes": "9.5万",
+        "account": "营销号",
+        "form": "复刻",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "小何",
+        "shell": "错位",
+        "topics": "误会现场：角色误会",
+        "features": "完整剧情流",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "抖音",
+        "title": "柏瑞美：我这辈子也算是鞠躬尽瘁了",
+        "videoUrl": "https://v.douyin.com/wcmdVSJ1sLg",
+        "publishDate": "2025-02-01",
+        "exposure": "63.5万",
+        "likes": "6,725",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "",
+        "shell": "错位",
+        "topics": "不正经用法：开车防蹭",
+        "features": "完整剧情流",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "抖音",
+        "title": "极限场景测评员：面试现场",
+        "videoUrl": "https://v.douyin.com/yTIVv3ivYbk/",
+        "publishDate": "2025-03-01",
+        "exposure": "60.2万",
+        "likes": "2.0万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "雯琪、小夏",
+        "shell": "招聘",
+        "topics": "招聘：品牌正式岗位",
+        "features": "沉浸式",
+        "role": "极限场景测评员",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "快手",
+        "title": "测试员测试产品被误会迷药",
+        "videoUrl": "https://www.kuaishou.com/short-video/3xkwwppzammtns6?utm_source=video&utm_medium=video&utm_campaign=video",
+        "publishDate": "2025-08-01",
+        "exposure": "59.6万",
+        "likes": "1.2万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "小何",
+        "shell": "错位",
+        "topics": "误会现场：产品功效",
+        "features": "完整剧情流",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "快手",
+        "title": "牛马爱吃回头草",
+        "videoUrl": "https://www.kuaishou.com/short-video/3xjhv78t9du5p5a?utm_source=video&utm_medium=video&utm_campaign=video",
+        "publishDate": "2025-04-01",
+        "exposure": "55.0万",
+        "likes": "1.4万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "",
+        "shell": "招聘",
+        "topics": "招聘：品牌正式岗位",
+        "features": "完整剧情流",
+        "role": "极限场景测评员",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "视频号",
+        "title": "一想到各行各业都有二次元我就想笑",
+        "videoUrl": "https://weixin.qq.com/sph/Ae1LF1weK",
+        "publishDate": "2025-11-01",
+        "exposure": "54.6万",
+        "likes": "3.1万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "",
+        "shell": "产品交易",
+        "topics": "产品交易现场",
+        "features": "对话流：对话框",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "他赚钱我是真不眼红啊！",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/69fc5f33000000001b02176b",
+        "publishDate": "2026-05-01",
+        "exposure": "53.9万",
+        "likes": "1.3万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "小何",
+        "shell": "直播",
+        "topics": "直播间现场：带货",
+        "features": "轻沉浸式",
+        "role": "主播：敬业型",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "B站",
+        "title": "闲鱼年度交易误会现场：樱花妹一句话把卖家吓报警",
+        "videoUrl": "https://www.bilibili.com/video/BV11TwEz7EFa/?vd_source=d50f2e704a73020282cb9afa83a35229",
+        "publishDate": "2026-03-01",
+        "exposure": "52.1万",
+        "likes": "1.5万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "",
+        "shell": "产品交易",
+        "topics": "误会现场：产品名称、产品交易现场",
+        "features": "对话流：对话框",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "快手",
+        "title": "销冠：强者从不抱怨环境#柏瑞美 #销冠 #反转",
+        "videoUrl": "https://www.kuaishou.com/short-video/3xcu9b7uvyxjgmu?utm_source=video&utm_medium=video&utm_campaign=video",
+        "publishDate": "2026-03-01",
+        "exposure": "51.7万",
+        "likes": "3.3万",
+        "account": "营销号",
+        "form": "2改",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "小何",
+        "shell": "销售",
+        "topics": "销冠：民间销冠、不正经用法：集锦",
+        "features": "完整剧情流",
+        "role": "销冠",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "招聘：二次元（上一份班拿两份工资）",
+        "videoUrl": "http://xhslink.com/o/8aON4CjCoyM",
+        "publishDate": "2025-06-01",
+        "exposure": "47.6万",
+        "likes": "9.3万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "海旭、小夏、小何",
+        "shell": "招聘",
+        "topics": "招聘：品牌正式岗位",
+        "features": "完整剧情流",
+        "role": "coser",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "快手",
+        "title": "想出这个招聘方式的简直是个天才",
+        "videoUrl": "https://www.kuaishou.com/short-video/3x4xgyrginpydeu?utm_source=video&utm_medium=video&utm_campaign=video",
+        "publishDate": "2026-05-01",
+        "exposure": "47.2万",
+        "likes": "1.1万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "雯琪、小夏、豆、爽、明蕊",
+        "shell": "招聘",
+        "topics": "招聘：摆摊",
+        "features": "沉浸式",
+        "role": "日结工、防水测评员",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "不爱你的人上吊都以为你在荡秋千",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/6a4e1b46000000002101bdf5",
+        "publishDate": "2026-07-01",
+        "exposure": "39.9万",
+        "likes": "1.6万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "小何、雯琪、海旭、小夏",
+        "shell": "公司/品牌",
+        "topics": "公司趣事：防水测评员",
+        "features": "沉浸式",
+        "role": "防水测评员",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "再怎么搞抽象都还是比不过天赋型选手",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/69846cd8000000000e00eb4c",
+        "publishDate": "2026-02-01",
+        "exposure": "38.8万",
+        "likes": "1.9万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "小何、雯琪",
+        "shell": "错位",
+        "topics": "误会现场：产品包装、误会现场：角色误会",
+        "features": "沉浸式",
+        "role": "维修工人",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "快手",
+        "title": "老板：破产的时候都没这么害怕过！ #柏瑞美 #老板 #误会 #出差",
+        "videoUrl": "https://www.kuaishou.com/short-video/3xvmf2uvhuydfc9?utm_source=video&utm_medium=video&utm_campaign=video",
+        "publishDate": "2026-07-01",
+        "exposure": "37.2万",
+        "likes": "2.6万",
+        "account": "营销号",
+        "form": "复刻",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "小何、圆子、小夏",
+        "shell": "错位",
+        "topics": "误会现场：员工乌龙",
+        "features": "沉浸式",
+        "role": "老板",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "B站",
+        "title": "关于我的班主任是个二次元妆娘，还在闲鱼叫我妈咪这件事",
+        "videoUrl": "https://www.bilibili.com/video/BV1HkAEz7Eap/?vd_source=d50f2e704a73020282cb9afa83a35229",
+        "publishDate": "2026-03-01",
+        "exposure": "35.7万",
+        "likes": "2.3万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "",
+        "shell": "产品交易",
+        "topics": "产品交易现场",
+        "features": "对话流：对话框",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "B站",
+        "title": "评论区：姐，我真不是那挑事的人哈",
+        "videoUrl": "https://www.bilibili.com/video/BV1a27k6XEw3/?spm_id_from=333.1387.homepage.video_card.click",
+        "publishDate": "2026-06-01",
+        "exposure": "34.1万",
+        "likes": "1.1万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "小何",
+        "shell": "错位",
+        "topics": "误会现场：产品功效、不正经用法：开车防蹭",
+        "features": "对话流：评论区、完整剧情流",
+        "role": "",
+        "category": "dingpen",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872059591221258.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "小红书",
+        "title": "最适合大学生的兼职出现了",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/6a1a45180000000006036984",
+        "publishDate": "2026-05-01",
+        "exposure": "27.2万",
+        "likes": "2.3万",
+        "account": "营销号",
+        "form": "复刻",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "雯琪",
+        "shell": "招聘",
+        "topics": "招聘：品牌兼职岗位",
+        "features": "完整剧情流",
+        "role": "防水测评员",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "当高度近视的化妆师没戴眼镜时",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/69c65777000000001f004e1f",
+        "publishDate": "2026-03-01",
+        "exposure": "26.7万",
+        "likes": "3.8万",
+        "account": "营销号",
+        "form": "复刻",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "雯琪、海旭、小何",
+        "shell": "热点",
+        "topics": "热点、热梗",
+        "features": "沉浸式",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "不开玩笑我这就去投简历",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/691453f000000000050120b5",
+        "publishDate": "2025-11-01",
+        "exposure": "23.5万",
+        "likes": "1.4万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "雯琪",
+        "shell": "招聘",
+        "topics": "招聘：品牌正式岗位",
+        "features": "完整剧情流、高密集信息轰炸",
+        "role": "联名专员",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "快手",
+        "title": "主播：我将连夜背梗来应对这个评论区",
+        "videoUrl": "https://www.kuaishou.com/short-video/3xu9sdqbzejskue?utm_source=video&utm_medium=video&utm_campaign=video",
+        "publishDate": "2026-06-01",
+        "exposure": "19.0万",
+        "likes": "2.2万",
+        "account": "营销号",
+        "form": "2改",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "圆子",
+        "shell": "直播",
+        "topics": "直播间现场：带货",
+        "features": "轻沉浸式",
+        "role": "主播",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "主播：我将连夜背梗来应对这个评论区",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/6a33c19b0000000021018c40",
+        "publishDate": "2026-06-01",
+        "exposure": "17.3万",
+        "likes": "3.8万",
+        "account": "营销号",
+        "form": "2改",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "圆子",
+        "shell": "直播",
+        "topics": "直播间现场：带货",
+        "features": "轻沉浸式",
+        "role": "主播",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "钢铁定喷：再怎么努力搞抽象也比不过天赋型选手",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/6954f2b0000000001f00f310",
+        "publishDate": "2026-01-01",
+        "exposure": "16.8万",
+        "likes": "1.1万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "",
+        "shell": "错位",
+        "topics": "误会现场：产品名称",
+        "features": "对话流：评论区",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "一想到各行各业都有二次元我就想笑",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/690dc4fe0000000004012ba1",
+        "publishDate": "2025-11-01",
+        "exposure": "16.1万",
+        "likes": "1.7万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "",
+        "shell": "产品交易",
+        "topics": "产品交易现场",
+        "features": "对话流：对话框",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "这就是高考前的无意识上岸行为吗？",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/6a1ff6670000000008032b63",
+        "publishDate": "2026-06-01",
+        "exposure": "14.2万",
+        "likes": "1.7万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "大文、雯琪",
+        "shell": "错位",
+        "topics": "热点、热梗、不正经用法",
+        "features": "轻沉浸式",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "只有我受伤的世界达成了",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/6a3a4fd7000000000702ea55",
+        "publishDate": "2026-06-01",
+        "exposure": "13.8万",
+        "likes": "1.2万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "圆子、雯琪、小何",
+        "shell": "产品交易",
+        "topics": "销售推销、产品交易现场",
+        "features": "轻沉浸式",
+        "role": "",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "闺蜜！这工作你真得来看看了",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/6a0c4119000000000702bda2",
+        "publishDate": "2026-05-01",
+        "exposure": "12.3万",
+        "likes": "1.2万",
+        "account": "营销号",
+        "form": "2改",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "雯琪、小夏",
+        "shell": "招聘",
+        "topics": "招聘：品牌正式岗位",
+        "features": "沉浸式",
+        "role": "防水测评员",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "原来二次元简历还可以这么写",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/6932b06f000000001e030333",
+        "publishDate": "2025-12-01",
+        "exposure": "10.3万",
+        "likes": "1.8万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "",
+        "shell": "招聘",
+        "topics": "招聘：品牌正式岗位",
+        "features": "高密集信息轰炸",
+        "role": "联名专员",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "他赚钱我是真不眼红啊",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/6a5f4a87000000001400712b",
+        "publishDate": "2026-07-01",
+        "exposure": "7.8万",
+        "likes": "1.1万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "小何",
+        "shell": "错位",
+        "topics": "不正经用法",
+        "features": "沉浸式",
+        "role": "销售",
+        "category": "dingpen",
+        "image": ""
+      },
+      {
+        "platform": "小红书",
+        "title": "我们乙游抽卡有自己的吸引力法则",
+        "videoUrl": "https://www.xiaohongshu.com/discovery/item/6a3cfaf80000000021015599",
+        "publishDate": "2026-06-01",
+        "exposure": "6.8万",
+        "likes": "1.3万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "雯琪",
+        "editor": "小何",
+        "performer": "圆子",
+        "shell": "直播",
+        "topics": "直播间现场：带货",
+        "features": "轻沉浸式",
+        "role": "主播",
+        "category": "dingpen",
+        "image": ""
+      }
+    ]
+  },
+  "huangyou": {
+    "category": "huangyou",
+    "overviewText": "VIRAL CONTENT ANALYTICS\n黄油散粉\n爆款内容分析\n从飞书同步\n新增内容\nHOT RANKING\n爆款排行榜 TOP10\n\n按曝光量排名 · 实时追踪爆款内容\n\n1\n老弟：好险，差点儿弯了…… #柏瑞美 #万万没想到 #抽象 #姐弟\n快手\n错位\n不正经用法：游戏防汗粉\n编导\n圆子\n剪辑\n海旭\n演绎\n圆子、圆子朋友\n74.5w\n5.9w\n2\n真是魔高一尺，“道”高一丈啊…… #柏瑞美 #抽象 #万万没想到 #生活小妙招\n快手\n老板\n品牌/公司\n公司/品牌趣事：营销活动\n编导\n圆子\n剪辑\n海旭\n演绎\n圆子、小夏\n71.1w\n4.8w\n3\n真是魔高一尺，“道”高一丈啊……\n小红书\n错位\n编导\n圆子\n剪辑\n海旭\n演绎\n圆子、小夏\n64.5w\n5.6w\n4\n近视眼不语，只是默默共情…… #柏瑞美 #抽象 #万万没想到 #生活小妙招\n快手\n错位\n误会现场：包装误会\n编导\n圆子\n剪辑\n海旭\n演绎\n小何、圆子\n54.6w\n1.9w\n5\n全世界最会向上管理之人出现了！！！ #柏瑞美 #万万没想到 #搞笑 #帅哥\n快手\n老板\n品牌/公司\n公司/品牌趣事：营销活动\n编导\n圆子\n剪辑\n海旭\n演绎\n圆子、小夏\n49.2w\n1.7w\n6\n老弟：好险，差点儿弯了……\n小红书\n错位\n编导\n圆子\n剪辑\n海旭\n演绎\n圆子、圆子朋友\n16.8w\n3.0w\n平台爆文分布\n6\n条\n\n总曝光 330.7万 · 总点赞 22.9万\n\n爆款趋势\n热门主题\n热门场景\n\n错位\n\n4 条内容\n\n210.4w\n总曝光\n\n老弟：好险，差点儿弯了…… #柏瑞美 #万万没想到 #抽象 #姐弟\n\n74.5w\n5.9w\n快手\n\n品牌/公司\n\n2 条内容\n\n120.3w\n总曝光\n\n真是魔高一尺，“道”高一丈啊…… #柏瑞美 #抽象 #万万没想到 #生活小妙招\n\n71.1w\n4.8w\n快手\n内容列表\n筛选\n平台\t内容标题\t链接\t发布日期\t\n曝光\n\t点赞\t账号\t形式\t编导\t剪辑\t主要演绎人员\t\n大场景\n\t主题\t结构\t人设角色\t操作\n平台\n\t\n内容标题\n\t\n链接\n\t\n发布日期\n\t\n曝光\n\t\n点赞\n\t\n账号\n\t\n形式\n\t\n编导\n\t\n剪辑\n\t\n主要演绎人员\n\t\n大场景\n\t\n主题\n\t\n结构\n\t\n人设角色\n\t\n操作\n\n\n快手\n\t\n老弟：好险，差点儿弯了…… #柏瑞美 #万万没想到 #抽象 #姐弟\n\t查看\t2026-08-01\t74.5万\t\n5.9万\n\t营销号\t自制\t圆子\t海旭\t圆子、圆子朋友\t错位\t\n不正经用法：游戏防汗粉\n\t\n轻沉浸式\n\t\t\n编辑\n删除\n\n\n快手\n\t\n真是魔高一尺，“道”高一丈啊…… #柏瑞美 #抽象 #万万没想到 #生活小妙招\n\t查看\t2026-08-01\t71.1万\t\n4.8万\n\t营销号\t自制\t圆子\t海旭\t圆子、小夏\t品牌/公司\t\n公司/品牌趣事：营销活动\n\t\n轻沉浸式\n\t老板\t\n编辑\n删除\n\n\n小红书\n\t\n真是魔高一尺，“道”高一丈啊……\n\t查看\t2026-08-01\t64.5万\t\n5.6万\n\t营销号\t自制\t圆子\t海旭\t圆子、小夏\t错位\t\n\t\n轻沉浸式\n\t\t\n编辑\n删除\n\n\n快手\n\t\n近视眼不语，只是默默共情…… #柏瑞美 #抽象 #万万没想到 #生活小妙招\n\t查看\t2026-08-01\t54.6万\t\n1.9万\n\t营销号\t自制\t圆子\t海旭\t小何、圆子\t错位\t\n误会现场：包装误会\n\t\n轻沉浸式\n\t\t\n编辑\n删除\n\n\n快手\n\t\n全世界最会向上管理之人出现了！！！ #柏瑞美 #万万没想到 #搞笑 #帅哥\n\t查看\t2026-08-01\t49.2万\t\n1.7万\n\t营销号\t自制\t圆子\t海旭\t圆子、小夏\t品牌/公司\t\n公司/品牌趣事：营销活动\n\t\n轻沉浸式\n\t老板\t\n编辑\n删除\n\n\n小红书\n\t\n老弟：好险，差点儿弯了……\n\t查看\t2026-08-01\t16.8万\t\n3.0万\n\t营销号\t自制\t圆子\t海旭\t圆子、圆子朋友\t错位\t\n\t\n轻沉浸式\n\t\t\n编辑\n删除\n共 6 条\n1\n20 条/页",
+    "images": [
+      {
+        "alt": "老弟：好险，差点儿弯了…… #柏瑞美 #万万没想到 #抽象 #姐弟",
+        "h": 80,
+        "naturalHeight": 854,
+        "naturalWidth": 480,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874482827933931.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 56,
+        "x": 92,
+        "y": 297
+      },
+      {
+        "alt": "真是魔高一尺，“道”高一丈啊…… #柏瑞美 #抽象 #万万没想到 #生活小妙招",
+        "h": 80,
+        "naturalHeight": 856,
+        "naturalWidth": 480,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874482835160248.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 56,
+        "x": 92,
+        "y": 405
+      },
+      {
+        "alt": "真是魔高一尺，“道”高一丈啊……",
+        "h": 80,
+        "naturalHeight": 780,
+        "naturalWidth": 586,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1874483156852810.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 56,
+        "x": 92,
+        "y": 513
+      },
+      {
+        "alt": "近视眼不语，只是默默共情…… #柏瑞美 #抽象 #万万没想到 #生活小妙招",
+        "h": 80,
+        "naturalHeight": 640,
+        "naturalWidth": 640,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874482834570244.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 56,
+        "x": 92,
+        "y": 621
+      },
+      {
+        "alt": "全世界最会向上管理之人出现了！！！ #柏瑞美 #万万没想到 #搞笑 #帅哥",
+        "h": 80,
+        "naturalHeight": 854,
+        "naturalWidth": 480,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874482826321018.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 56,
+        "x": 92,
+        "y": 729
+      },
+      {
+        "alt": "老弟：好险，差点儿弯了……",
+        "h": 80,
+        "naturalHeight": 780,
+        "naturalWidth": 586,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1874483161195555.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 56,
+        "x": 92,
+        "y": 837
+      },
+      {
+        "alt": "老弟：好险，差点儿弯了…… #柏瑞美 #万万没想到 #抽象 #姐弟",
+        "h": 64,
+        "naturalHeight": 854,
+        "naturalWidth": 480,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874482827933931.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 48,
+        "x": 70,
+        "y": 1999
+      },
+      {
+        "alt": "真是魔高一尺，“道”高一丈啊…… #柏瑞美 #抽象 #万万没想到 #生活小妙招",
+        "h": 64,
+        "naturalHeight": 856,
+        "naturalWidth": 480,
+        "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874482835160248.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp",
+        "w": 48,
+        "x": 310,
+        "y": 1999
+      }
+    ],
+    "rows": [
+      {
+        "platform": "快手",
+        "title": "老弟：好险，差点儿弯了…… #柏瑞美 #万万没想到 #抽象 #姐弟",
+        "videoUrl": "https://www.kuaishou.com/short-video/3xa9vxhwxii2adg?utm_source=video&utm_medium=video&utm_campaign=video",
+        "publishDate": "2026-08-01",
+        "exposure": "74.5万",
+        "likes": "5.9万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "圆子",
+        "editor": "海旭",
+        "performer": "圆子、圆子朋友",
+        "shell": "错位",
+        "topics": "不正经用法：游戏防汗粉",
+        "features": "轻沉浸式",
+        "role": "",
+        "category": "huangyou",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874482827933931.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "快手",
+        "title": "真是魔高一尺，“道”高一丈啊…… #柏瑞美 #抽象 #万万没想到 #生活小妙招",
+        "videoUrl": "https://www.kuaishou.com/short-video/3xub75q79gkwc8c?utm_source=video&utm_medium=video&utm_campaign=video",
+        "publishDate": "2026-08-01",
+        "exposure": "71.1万",
+        "likes": "4.8万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "圆子",
+        "editor": "海旭",
+        "performer": "圆子、小夏",
+        "shell": "品牌/公司",
+        "topics": "公司/品牌趣事：营销活动",
+        "features": "轻沉浸式",
+        "role": "老板",
+        "category": "huangyou",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874482835160248.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "小红书",
+        "title": "真是魔高一尺，“道”高一丈啊……",
+        "videoUrl": "https://www.xiaohongshu.com/explore/6a72feff0000000028004cc0",
+        "publishDate": "2026-08-01",
+        "exposure": "64.5万",
+        "likes": "5.6万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "圆子",
+        "editor": "海旭",
+        "performer": "圆子、小夏",
+        "shell": "错位",
+        "topics": "不正经用法：驱邪粉",
+        "features": "轻沉浸式",
+        "role": "",
+        "category": "huangyou",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1874483156852810.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "快手",
+        "title": "近视眼不语，只是默默共情…… #柏瑞美 #抽象 #万万没想到 #生活小妙招",
+        "videoUrl": "https://www.kuaishou.com/short-video/3xhy97jyncx9yyi?utm_source=video&utm_medium=video&utm_campaign=video",
+        "publishDate": "2026-08-01",
+        "exposure": "54.6万",
+        "likes": "1.9万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "圆子",
+        "editor": "海旭",
+        "performer": "小何、圆子",
+        "shell": "错位",
+        "topics": "误会现场：包装误会",
+        "features": "轻沉浸式",
+        "role": "",
+        "category": "huangyou",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874482834570244.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "快手",
+        "title": "全世界最会向上管理之人出现了！！！ #柏瑞美 #万万没想到 #搞笑 #帅哥",
+        "videoUrl": "https://www.kuaishou.com/short-video/3xs7rc3hihgweyc?utm_source=video&utm_medium=video&utm_campaign=video",
+        "publishDate": "2026-08-01",
+        "exposure": "49.2万",
+        "likes": "1.7万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "圆子",
+        "editor": "海旭",
+        "performer": "圆子、小夏",
+        "shell": "品牌/公司",
+        "topics": "公司/品牌趣事：营销活动",
+        "features": "轻沉浸式",
+        "role": "老板",
+        "category": "huangyou",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874482826321018.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      },
+      {
+        "platform": "小红书",
+        "title": "老弟：好险，差点儿弯了……",
+        "videoUrl": "https://www.xiaohongshu.com/explore/6a7aec19000000003301edad",
+        "publishDate": "2026-08-01",
+        "exposure": "16.8万",
+        "likes": "3.0万",
+        "account": "营销号",
+        "form": "自制",
+        "director": "圆子",
+        "editor": "海旭",
+        "performer": "圆子、圆子朋友",
+        "shell": "错位",
+        "topics": "不正经用法：游戏防汗粉",
+        "features": "轻沉浸式",
+        "role": "",
+        "category": "huangyou",
+        "image": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1874483161195555.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+      }
+    ]
+  },
+  "homeImages": [
+    {
+      "alt": "不爱你的人上吊都以为你在荡秋千#柏瑞美 #职场发疯文学 #抽象",
+      "naturalHeight": 640,
+      "naturalWidth": 360,
+      "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874475436761370.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+    },
+    {
+      "alt": "喷定喷睡着",
+      "naturalHeight": 780,
+      "naturalWidth": 586,
+      "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872064988740679.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+    },
+    {
+      "alt": "网约车有自己的谐音梗",
+      "naturalHeight": 780,
+      "naturalWidth": 586,
+      "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872065443074074.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+    },
+    {
+      "alt": "驾驶圈有自己的谐音梗 玄学",
+      "naturalHeight": 640,
+      "naturalWidth": 360,
+      "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872058230835481.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+    },
+    {
+      "alt": "评论区：姐，我真不是那挑事的人哈",
+      "naturalHeight": 640,
+      "naturalWidth": 360,
+      "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872059591221258.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+    },
+    {
+      "alt": "网约车有自己的谐音梗",
+      "naturalHeight": 960,
+      "naturalWidth": 540,
+      "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872061625061379.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+    },
+    {
+      "alt": "老板：第一次见做好事被迫匿名的！#柏瑞美 #万万想不到 #搞笑",
+      "naturalHeight": 640,
+      "naturalWidth": 360,
+      "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/1874475472578644.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+    },
+    {
+      "alt": "评论区：姐，我真不是那挑事的人哈",
+      "naturalHeight": 780,
+      "naturalWidth": 586,
+      "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872064984000618.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+    },
+    {
+      "alt": "品牌：和你们这些天赋型选手亲了！ #柏瑞美 #抽象 #玩梗",
+      "naturalHeight": 720,
+      "naturalWidth": 540,
+      "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872060976492564.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+    },
+    {
+      "alt": "品牌：这才是真正的绝望",
+      "naturalHeight": 640,
+      "naturalWidth": 360,
+      "src": "https://zcnign0g6b3d.feishuapp.com/spark/app/app_17b1x67pwer/runtime/api/v1/storage/object/bucket_aadknftzxk6co/covers%2F1872059585210521.jpg?x-tos-process=image%2Fquality%2CQ_80%2Fformat%2Cwebp"
+    }
+  ]
+};
+const CATEGORY_LABELS = {
+  dingpen: "定喷",
+  huangyou: "妆前乳散粉",
+};
+
+const PLATFORM_CLASS = {
+  快手: "platform-kuaishou",
+  小红书: "platform-xiaohongshu",
+  抖音: "platform-douyin",
+  视频号: "platform-wechat",
+  B站: "platform-bilibili",
+};
+
+const PLATFORM_COLORS = {
+  抖音: "#FE2C55",
+  小红书: "#FF2442",
+  视频号: "#07C160",
+  B站: "#FB7299",
+  快手: "#FF4906",
+};
+
+const MONTHLY_PLATFORM_COLORS = {
+  小红书: "#fda4af",
+  快手: "#fdba74",
+  抖音: "#93c5fd",
+  视频号: "#86efac",
+  B站: "#f9a8d4",
+};
+
+const COLUMNS = [
+  ["platform", "平台"],
+  ["title", "内容标题"],
+  ["videoUrl", "链接"],
+  ["publishDate", "发布日期"],
+  ["exposure", "曝光"],
+  ["likes", "点赞"],
+  ["account", "账号"],
+  ["form", "形式"],
+  ["director", "编导"],
+  ["editor", "剪辑"],
+  ["performer", "主要演绎人员"],
+  ["shell", "大场景"],
+  ["topics", "主题"],
+  ["features", "结构"],
+  ["role", "人设角色"],
+  ["actions", "操作"],
+];
+
+const QUERY_PARAMS = new URLSearchParams(window.location.search);
+const IS_STATIC_SHARE = Boolean(window.__STATIC_SHARE__);
+const IS_VIEWER_MODE = IS_STATIC_SHARE || Boolean(window.__PUBLIC_VIEWER_ONLY__) || QUERY_PARAMS.has("viewer") || QUERY_PARAMS.has("share");
+let rawData = null;
+let state = {
+  route: "home",
+  page: 1,
+  pageSize: 20,
+  keyword: "",
+  platform: "",
+  form: "",
+  account: "",
+  yearMonth: "",
+  shell: "",
+  topic: "",
+  role: "",
+  features: "",
+  drilldown: null,
+  filterOpen: false,
+  modalOpen: false,
+  editingIndex: null,
+};
+
+const app = document.getElementById("app");
+
+loadInitialData();
+
+function loadInitialData() {
+  if (window.__VIRAL_DATA__) {
+    rawData = normalizeData(structuredCloneSafe(window.__VIRAL_DATA__));
+    syncRoute();
+    window.addEventListener("hashchange", syncRoute);
+    return;
+  }
+
+  fetch("./data.json")
+    .then((res) => res.json())
+    .then((data) => {
+      rawData = normalizeData(data);
+      syncRoute();
+      window.addEventListener("hashchange", syncRoute);
+    })
+    .catch(() => {
+      app.innerHTML = `<main class="home"><h1>数据加载失败</h1><p>请打开分享版 share.html，或使用本地预览地址打开页面。</p></main>`;
+    });
+}
+
+function structuredCloneSafe(value) {
+  if (typeof structuredClone === "function") return structuredClone(value);
+  return JSON.parse(JSON.stringify(value));
+}
+
+function normalizeData(data, options = {}) {
+  const useSavedRows = options.useSavedRows === true;
+  const imageMaps = {};
+  for (const key of ["dingpen", "huangyou"]) {
+    imageMaps[key] = new Map();
+    for (const img of data[key].images || []) {
+      if (img.alt & img.src & !imageMaps[key].has(img.alt)) imageMaps[key].set(img.alt, img.src);
+    }
+    data[key].rows = data[key].rows.map((row) => ({
+      ...row,
+      category: key,
+      image: imageMaps[key].get(row.title) || matchImage(row.title, imageMaps[key]) || "",
+    }));
+  }
+  const savedRows = useSavedRows ? readSavedRows() : null;
+  if (savedRows) {
+    for (const key of ["dingpen", "huangyou"]) {
+      if (Array.isArray(savedRows[key])) data[key].rows = savedRows[key];
+    }
+  }
+  return data;
+}
+
+function readSavedRows() {
+  try {
+    return JSON.parse(localStorage.getItem("viral-content-clone-rows") || "null");
+  } catch {
+    return null;
+  }
+}
+
+function persistRows() {
+  localStorage.setItem(
+    "viral-content-clone-rows",
+    JSON.stringify({
+      dingpen: rawData.dingpen.rows,
+      huangyou: rawData.huangyou.rows,
+    })
+  );
+}
+
+function matchImage(title, map) {
+  for (const [alt, src] of map.entries()) {
+    if (alt.includes(title) || title.includes(alt)) return src;
+  }
+  return "";
+}
+
+function syncRoute() {
+  const hash = window.location.hash.replace("#/", "");
+  const nextRoute = hash === "dingpen" || hash === "huangyou" ? hash : "home";
+  const routeChanged = nextRoute !== state.route;
+  state.route = nextRoute;
+  state.page = 1;
+  if (routeChanged) resetFilterState();
+  render();
+}
+
+function navigate(route) {
+  window.location.hash = route === "home" ? "#/" : `#/${route}`;
+}
+
+function render() {
+  app.className = "app-shell";
+  if (state.route === "home") renderHome();
+  else renderCategory(state.route);
+}
+
+function renderHome() {
+  const combined = [...rawData.dingpen.rows, ...rawData.huangyou.rows]
+    .sort((a, b) => metricNumber(b.exposure) - metricNumber(a.exposure))
+    .slice(0, 10);
+
+  app.innerHTML = `
+    <main class="home">
+      <section class="home-hero">
+        <h1>营销号爆款内容分析系统</h1>
+        <div class="eyebrow">VIRAL CONTENT ANALYTICS</div>
+      </section>
+
+      <section class="category-grid">
+        ${categoryCard("dingpen")}
+        ${categoryCard("huangyou")}
+      </section>
+
+      <section class="ranking-wrap">
+        ${rankingHeader("Overall Ranking", "总榜单 TOP10", "全品类爆款排行")}
+        <div class="ranking-list">
+          ${combined.map((item, index) => rankRow(item, index, true)).join("")}
+        </div>
+      </section>
+    </main>
+  `;
+}
+
+function categoryCard(category) {
+  return `
+    <button class="category-card ${category === "dingpen" ? "dingpen-bg" : "huangyou-bg"}" onclick="navigate('${category}')">
+      <h2>${CATEGORY_LABELS[category]}</h2>
+      <span class="arrow">→</span>
+    </button>
+  `;
+}
+
+function renderCategory(category) {
+  const rows = rawData[category].rows;
+  const topRows = rows.slice().sort((a, b) => metricNumber(b.exposure) - metricNumber(a.exposure)).slice(0, 10);
+  const filtered = filterRows(rows);
+  const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+  state.page = Math.min(state.page, totalPages);
+  const pageRows = filtered.slice((state.page - 1) * state.pageSize, state.page * state.pageSize);
+  const stats = buildStats(rows);
+
+  app.innerHTML = `
+    <main class="page">
+      ${heroBand(category)}
+      <section class="ranking-wrap detail-ranking">
+        ${rankingHeader("Hot Ranking", "爆款排行榜 TOP10", "按曝光量排名 · 实时追踪爆款内容")}
+        <div class="ranking-list">
+          ${topRows.map((item, index) => rankRow(item, index, false)).join("")}
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">平台爆文分布 <strong>${rows.length}</strong><span>条</span></h3>
+            <p class="card-subtitle">总曝光 ${formatWan(stats.totalExposure)} · 总点赞 ${formatWan(stats.totalLikes)}</p>
+          </div>
+          <div class="card-body">${platformBarChart(stats.platforms)}</div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">爆款趋势</h3>
+          </div>
+          <div class="card-body">${trendLineChart(stats.months)}</div>
+        </div>
+      </section>
+
+      <section class="card monthly-card">
+        <div class="card-head">
+          <h3 class="card-title">月度平台曝光分布</h3>
+          <p class="card-subtitle">各月份平台曝光结构</p>
+        </div>
+        <div class="card-body">${monthlyPlatformChart(stats.monthlyPlatforms)}</div>
+      </section>
+
+      ${drilldownPanel(filtered)}
+
+      <section class="card">
+        <div class="card-head">
+          <h3 class="card-title">热门主题</h3>
+        </div>
+        <div class="card-body">${topicChart(stats.topics.length ? stats.topics : stats.scenes)}</div>
+      </section>
+
+      <section class="card scene-section">
+        <div class="card-head">
+          <h3 class="card-title">热门场景</h3>
+        </div>
+        <div class="card-body">${sceneCards(stats.scenes)}</div>
+      </section>
+
+      <section class="card table-card">
+        <div class="card-head filter-row">
+          <h3 class="card-title">内容列表</h3>
+          ${filters(rows)}
+        </div>
+        <div class="table-scroll">${contentTable(pageRows, category)}</div>
+        ${pagination(filtered.length, totalPages)}
+      </section>
+      ${modal(category)}
+    </main>
+  `;
+}
+
+function heroBand(category) {
+  const isDingpen = category === "dingpen";
+  return `
+    <section class="hero-band ${isDingpen ? "dingpen-bg" : "huangyou-bg"}">
+      <div class="hero-content">
+        <div class="hero-left">
+          <button class="back-btn" onclick="navigate('home')" title="返回">←</button>
+          <div>
+            <div class="hero-mini">↗ VIRAL CONTENT ANALYTICS</div>
+            <div class="hero-title">
+              <h1>${CATEGORY_LABELS[category]}</h1>
+              <span>爆款内容分析</span>
+            </div>
+          </div>
+        </div>
+        ${managementActions(category)}
+      </div>
+    </section>
+  `;
+}
+
+function managementActions(category) {
+  if (IS_VIEWER_MODE) return "";
+  return `
+    <div class="hero-actions">
+      <button class="sync-btn" onclick="syncFromFeishu('${category}')">↻ 从飞书同步</button>
+      <button class="add-btn" onclick="openModal('${category}')">＋ 新增内容</button>
+    </div>
+  `;
+}
+
+function rankingHeader(label, title, subtitle) {
+  const displayTitle = escapeHtml(title).replace("TOP10", `<span class="top10-mark">TOP10</span>`);
+  return `
+    <header class="ranking-head">
+      <div class="section-label">${label}</div>
+      <h2>${displayTitle}</h2>
+      <p>${subtitle}</p>
+    </header>
+  `;
+}
+
+function rankRow(item, index, showCategory) {
+  const medal = index === 0 ? "gold" : index === 1 ? "silver" : index === 2 ? "bronze" : "";
+  const image = item.image || "";
+  const platformClass = PLATFORM_CLASS[item.platform] || "";
+  const tags = showCategory
+    ? [CATEGORY_LABELS[item.category], item.platform]
+    : [item.platform, item.shell, item.topics || item.role].filter(Boolean);
+  return `
+    <a class="rank-row ${medal}" href="${escapeAttr(item.videoUrl || "#")}" target="_blank" rel="noopener noreferrer" title="${escapeAttr(item.title)}">
+      <div class="rank-no">${index + 1}</div>
+      <div class="thumb"><img src="${escapeAttr(image)}" alt="${escapeAttr(item.title)}" loading="lazy"></div>
+      <div>
+        <div class="rank-title">${escapeHtml(item.title)}</div>
+        <div class="meta-line">
+          ${tags
+            .map((tag) => `<span class="pill ${tag === item.platform ? platformClass : ""}">${escapeHtml(tag)}</span>`)
+            .join("")}
+        </div>
+      </div>
+      <div class="crew"><span>编:${escapeHtml(item.director || "-")}</span><span>剪:${escapeHtml(item.editor || "-")}</span><span>演:${escapeHtml(item.performer || "-")}</span></div>
+      <div class="metrics">
+        <span class="metric-item">${metricIcon("eye")}<strong>${formatShort(item.exposure)}</strong></span>
+        <span class="metric-item">${metricIcon("thumb")}<strong class="like-number">${formatLikeShort(item.likes)}</strong></span>
+      </div>
+    </a>
+  `;
+}
+
+function buildStats(rows) {
+  const totalExposure = sum(rows.map((r) => metricNumber(r.exposure)));
+  const totalLikes = sum(rows.map((r) => metricNumber(r.likes)));
+  return {
+    totalExposure,
+    totalLikes,
+    platforms: groupStats(rows, "platform"),
+    scenes: groupStatsWithFallback(rows, "shell", "未填写场景"),
+    topics: groupExpandedStats(rows, "topics"),
+    months: groupStats(rows.map((r) => ({ ...r, yearMonth: normalizedMonth(r) })), "yearMonth"),
+    monthlyPlatforms: buildMonthlyPlatformStats(rows),
+  };
+}
+
+function groupStats(rows, key) {
+  const map = new Map();
+  for (const row of rows) {
+    const name = row[key] || "";
+    if (!map.has(name)) map.set(name, { name, count: 0, exposure: 0, likes: 0, top: row });
+    const item = map.get(name);
+    item.count += 1;
+    item.exposure += metricNumber(row.exposure);
+    item.likes += metricNumber(row.likes);
+    if (metricNumber(row.exposure) > metricNumber(item.top.exposure)) item.top = row;
+  }
+  return [...map.values()].sort((a, b) => b.exposure - a.exposure);
+}
+
+function groupStatsWithFallback(rows, key, fallback) {
+  return groupStats(
+    rows.map((row) => ({
+      ...row,
+      [key]: row[key] || fallback,
+    })),
+    key
+  );
+}
+
+function groupExpandedStats(rows, key) {
+  const map = new Map();
+  for (const row of rows) {
+    for (const name of splitMulti(row[key])) {
+      if (!map.has(name)) map.set(name, { name, count: 0, exposure: 0, likes: 0, top: row });
+      const item = map.get(name);
+      item.count += 1;
+      item.exposure += metricNumber(row.exposure);
+      item.likes += metricNumber(row.likes);
+      if (metricNumber(row.exposure) > metricNumber(item.top.exposure)) item.top = row;
+    }
+  }
+  return [...map.values()].sort((a, b) => b.exposure - a.exposure);
+}
+
+function platformBarChart(items) {
+  const ordered = items.slice().sort((a, b) => b.count - a.count);
+  if (!ordered.length) return emptyChart();
+  const width = 520;
+  const height = 300;
+  const left = 42;
+  const right = 18;
+  const top = 26;
+  const bottom = 54;
+  const chartW = width - left - right;
+  const chartH = height - top - bottom;
+  const max = Math.max(...ordered.map((item) => item.count), 1);
+  const slot = chartW / ordered.length;
+  const barW = Math.min(48, slot * 0.48);
+  return `
+    <svg class="chart platform-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="平台爆文分布">
+      ${gridLines(width, height, left, right, top, bottom, 4, max, "")}
+      <text class="axis-name" x="8" y="18">爆文数</text>
+      ${ordered
+        .map((item, index) => {
+          const x = left + slot * index + (slot - barW) / 2;
+          const h = Math.max(4, (item.count / max) * chartH);
+          const y = top + chartH - h;
+          return `
+            <rect class="bar-shadow" x="${x}" y="${y}" width="${barW}" height="${h}" rx="4"></rect>
+            <rect class="chart-clickable ${state.drilldown?.platform === item.name & !state.drilldown?.month ? "active" : ""}" x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${PLATFORM_COLORS[item.name] || "#6366f1"}" onclick='selectPlatform(${jsArg(item.name)})'></rect>
+            <text class="bar-value" x="${x + barW / 2}" y="${y - 7}" text-anchor="middle">${item.count}</text>
+            <text class="x-label chart-label-clickable" x="${x + barW / 2}" y="${height - 22}" text-anchor="middle" onclick='selectPlatform(${jsArg(item.name)})'>${escapeHtml(item.name)}</text>
+          `;
+        })
+        .join("")}
+    </svg>
+  `;
+}
+
+function trendLineChart(months) {
+  const ordered = months.slice().filter((m) => m.name).sort((a, b) => a.name.localeCompare(b.name));
+  if (!ordered.length) return emptyChart();
+  const width = 760;
+  const height = 300;
+  const left = 62;
+  const right = 54;
+  const top = 28;
+  const bottom = 66;
+  const chartW = width - left - right;
+  const chartH = height - top - bottom;
+  const maxExposure = Math.max(...ordered.map((item) => item.exposure), 1);
+  const maxCount = Math.max(...ordered.map((item) => item.count), 1);
+  const x = (index) => left + (ordered.length === 1 ? chartW / 2 : (chartW * index) / (ordered.length - 1));
+  const yExposure = (value) => top + chartH - (value / maxExposure) * chartH;
+  const yCount = (value) => top + chartH - (value / maxCount) * chartH;
+  const exposurePoints = ordered.map((item, index) => [x(index), yExposure(item.exposure)]);
+  const countPoints = ordered.map((item, index) => [x(index), yCount(item.count)]);
+  const exposurePath = linePath(exposurePoints);
+  const countPath = linePath(countPoints);
+  const areaPath = `${exposurePath} L ${exposurePoints.at(-1)[0]} ${top + chartH} L ${exposurePoints[0][0]} ${top + chartH} Z`;
+  return `
+    <svg class="chart trend-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="爆款趋势">
+      ${gridLines(width, height, left, right, top, bottom, 4, maxExposure, "w")}
+      <text class="axis-name" x="12" y="18">曝光量</text>
+      <text class="axis-name right" x="${width - 50}" y="18">内容数</text>
+      <path class="exposure-area" d="${areaPath}"></path>
+      <path class="trend-line exposure-line" d="${exposurePath}"></path>
+      <path class="trend-line count-line" d="${countPath}"></path>
+      ${exposurePoints.map(([px, py], index) => `<circle class="point exposure-point chart-clickable ${state.drilldown?.month === ordered[index].name & !state.drilldown?.platform ? "active" : ""}" cx="${px}" cy="${py}" r="5" onclick='selectTrendMonth(${jsArg(ordered[index].name)})'></circle>`).join("")}
+      ${countPoints.map(([px, py], index) => `<circle class="point count-point chart-clickable" cx="${px}" cy="${py}" r="4" onclick='selectTrendMonth(${jsArg(ordered[index].name)})'></circle>`).join("")}
+      ${ordered
+        .map((item, index) => {
+          const px = x(index);
+          return `<text class="x-label chart-label-clickable" x="${px}" y="${height - 42}" text-anchor="middle" onclick='selectTrendMonth(${jsArg(item.name)})'>${escapeHtml(item.name)}</text>`;
+        })
+        .join("")}
+      <g class="legend">
+        <rect x="${width / 2 - 82}" y="${height - 20}" width="10" height="10" rx="2" fill="#6366f1"></rect>
+        <text x="${width / 2 - 66}" y="${height - 11}">曝光量</text>
+        <rect x="${width / 2 + 12}" y="${height - 20}" width="10" height="10" rx="2" fill="#f59e0b"></rect>
+        <text x="${width / 2 + 28}" y="${height - 11}">内容数</text>
+      </g>
+    </svg>
+  `;
+}
+
+function buildMonthlyPlatformStats(rows) {
+  const monthMap = new Map();
+  const platformMap = new Map();
+  for (const row of rows) {
+    const month = normalizedMonth(row);
+    const platform = row.platform || "-";
+    if (!month) continue;
+    if (!monthMap.has(month)) monthMap.set(month, { name: month, exposure: 0, likes: 0, count: 0, platforms: new Map() });
+    if (!platformMap.has(platform)) platformMap.set(platform, { name: platform, exposure: 0, count: 0 });
+    const monthItem = monthMap.get(month);
+    const platformTotal = platformMap.get(platform);
+    if (!monthItem.platforms.has(platform)) monthItem.platforms.set(platform, { name: platform, exposure: 0, likes: 0, count: 0, rows: [] });
+    const segment = monthItem.platforms.get(platform);
+    const exposure = metricNumber(row.exposure);
+    const likes = metricNumber(row.likes);
+    monthItem.exposure += exposure;
+    monthItem.likes += likes;
+    monthItem.count += 1;
+    segment.exposure += exposure;
+    segment.likes += likes;
+    segment.count += 1;
+    segment.rows.push(row);
+    platformTotal.exposure += exposure;
+    platformTotal.count += 1;
+  }
+  const platforms = [...platformMap.values()].sort((a, b) => b.exposure - a.exposure);
+  const months = [...monthMap.values()]
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((month) => ({
+      ...month,
+      platforms: platforms.map((platform) => month.platforms.get(platform.name) || { name: platform.name, exposure: 0, likes: 0, count: 0, rows: [] }),
+    }));
+  return { months, platforms };
+}
+
+function monthlyPlatformChart(data) {
+  const months = data.months || [];
+  const platforms = data.platforms || [];
+  if (!months.length || !platforms.length) return emptyChart();
+  const width = 980;
+  const height = 360;
+  const left = 62;
+  const right = 28;
+  const top = 30;
+  const bottom = 84;
+  const chartW = width - left - right;
+  const chartH = height - top - bottom;
+  const max = Math.max(...months.map((month) => month.exposure), 1);
+  const slot = chartW / months.length;
+  const barW = Math.min(34, slot * 0.62);
+  const legend = platforms
+    .map((platform, index) => {
+      const x = left + index * 92;
+      return `
+        <rect x="${x}" y="${height - 20}" width="10" height="10" rx="2" fill="${MONTHLY_PLATFORM_COLORS[platform.name] || "#c4b5fd"}"></rect>
+        <text x="${x + 16}" y="${height - 11}">${escapeHtml(platform.name)}</text>
+      `;
+    })
+    .join("");
+  return `
+    <svg class="chart monthly-platform-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="月度平台曝光分布">
+      ${gridLines(width, height, left, right, top, bottom, 4, max, "w")}
+      <text class="axis-name" x="12" y="18">曝光量</text>
+      ${months
+        .map((month, monthIndex) => {
+          const x = left + slot * monthIndex + (slot - barW) / 2;
+          let yCursor = top + chartH;
+          const segments = month.platforms
+            .map((platform) => {
+              if (!platform.exposure) return "";
+              const h = Math.max(4, (platform.exposure / max) * chartH);
+              yCursor -= h;
+              const active = state.drilldown?.month === month.name & state.drilldown?.platform === platform.name;
+              return `<rect class="stack-segment chart-clickable ${active ? "active" : ""}" x="${x}" y="${yCursor}" width="${barW}" height="${h}" rx="2" fill="${MONTHLY_PLATFORM_COLORS[platform.name] || "#c4b5fd"}" onclick='selectMonthlyPlatform(${jsArg(month.name)}, ${jsArg(platform.name)})'><title>${escapeHtml(month.name)} · ${escapeHtml(platform.name)} · ${formatWan(platform.exposure)} · ${platform.count}条</title></rect>`;
+            })
+            .join("");
+          return `
+            ${segments}
+            <text class="x-label chart-label-clickable" x="${x + barW / 2}" y="${height - 58}" text-anchor="end" transform="rotate(-38 ${x + barW / 2} ${height - 58})" onclick='selectTrendMonth(${jsArg(month.name)})'>${escapeHtml(month.name)}</text>
+          `;
+        })
+        .join("")}
+      <g class="legend monthly-legend">${legend}</g>
+    </svg>
+  `;
+}
+
+function drilldownPanel(rows) {
+  if (!state.drilldown) return "";
+  const totalExposure = sum(rows.map((row) => metricNumber(row.exposure)));
+  const totalLikes = sum(rows.map((row) => metricNumber(row.likes)));
+  const title = drilldownTitle();
+  return `
+    <section class="card drilldown-card">
+      <div class="card-head drilldown-head">
+        <div>
+          <h3 class="card-title">${escapeHtml(title)}</h3>
+          <p class="card-subtitle">曝光 ${formatWan(totalExposure)} · 点赞 ${formatWan(totalLikes)} · 内容 ${rows.length} 条</p>
+        </div>
+        <button class="ghost-btn" onclick="clearDrilldown()">清除选择</button>
+      </div>
+      <div class="card-body">
+        <div class="drilldown-list">
+          ${rows.slice(0, 6).map((row) => drilldownItem(row)).join("") || `<div class="empty-chart">暂无内容</div>`}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function drilldownItem(row) {
+  return `
+    <a class="drilldown-item" href="${escapeAttr(row.videoUrl || "#")}" target="_blank" rel="noopener noreferrer">
+      <div class="thumb"><img src="${escapeAttr(row.image || "")}" alt="${escapeAttr(row.title)}" loading="lazy"></div>
+      <div class="drilldown-main">
+        <div class="rank-title">${escapeHtml(row.title)}</div>
+        <div class="meta-line">
+          <span class="pill ${PLATFORM_CLASS[row.platform] || ""}">${escapeHtml(row.platform || "-")}</span>
+          <span class="pill">${escapeHtml(normalizedMonth(row) || "-")}</span>
+          ${row.shell ? `<span class="pill">${escapeHtml(row.shell)}</span>` : ""}
+        </div>
+      </div>
+      <div class="metrics">
+        <span class="metric-item">${metricIcon("eye")}<strong>${formatShort(row.exposure)}</strong></span>
+        <span class="metric-item">${metricIcon("thumb")}<strong class="like-number">${formatLikeShort(row.likes)}</strong></span>
+      </div>
+    </a>
+  `;
+}
+
+function drilldownTitle() {
+  if (state.drilldown?.month & state.drilldown?.platform) return `${state.drilldown.month} · ${state.drilldown.platform}`;
+  if (state.drilldown?.month) return `${state.drilldown.month}`;
+  if (state.drilldown?.platform) return `${state.drilldown.platform}`;
+  return "具体数据";
+}
+
+function topicChart(items) {
+  const ordered = items.slice(0, 18).sort((a, b) => a.exposure - b.exposure);
+  if (!ordered.length) return emptyChart();
+  const width = 900;
+  const height = Math.max(280, ordered.length * 40 + 40);
+  const left = 156;
+  const right = 94;
+  const top = 18;
+  const bottom = 26;
+  const chartW = width - left - right;
+  const rowH = (height - top - bottom) / ordered.length;
+  const max = Math.max(...ordered.map((item) => item.exposure), 1);
+  return `
+    <svg class="chart topic-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="热门主题">
+      ${ordered
+        .map((item, index) => {
+          const y = top + index * rowH + rowH * 0.22;
+          const h = Math.max(12, rowH * 0.52);
+          const w = Math.max(6, (item.exposure / max) * chartW);
+          const label = truncate(item.name || "-", 12);
+          return `
+            <text class="topic-label" x="${left - 12}" y="${y + h * 0.68}" text-anchor="end">${escapeHtml(label)}</text>
+            <rect class="topic-track" x="${left}" y="${y}" width="${chartW}" height="${h}" rx="5"></rect>
+            <rect class="topic-bar" x="${left}" y="${y}" width="${w}" height="${h}" rx="5"></rect>
+            <text class="topic-value" x="${Math.min(left + w + 8, width - 80)}" y="${y + h * 0.68}">${formatShort(formatWan(item.exposure))}</text>
+          `;
+        })
+        .join("")}
+    </svg>
+  `;
+}
+
+function sceneCards(scenes) {
+  return `<div class="scene-grid">${scenes.map((scene) => {
+    const img = scene.top.image || "";
+    return `
+      <a class="scene-card" href="${escapeAttr(scene.top.videoUrl || "#")}" target="_blank" rel="noopener noreferrer">
+        <div class="thumb tall"><img src="${escapeAttr(img)}" alt="${escapeAttr(scene.top.title)}" loading="lazy"></div>
+        <div>
+          <div class="scene-name">${escapeHtml(scene.name || "-")}</div>
+          <div class="scene-meta">${scene.count} 条内容</div>
+          <div class="scene-total">${formatShort(formatWan(scene.exposure))}</div>
+          <div class="mini-stats">总曝光</div>
+          <div class="scene-feature">${escapeHtml(scene.top.title)}</div>
+          <div class="mini-stats">${formatShort(scene.top.exposure)} · ${formatLikeShort(scene.top.likes)} · ${escapeHtml(scene.top.platform)}</div>
+        </div>
+      </a>
+    `;
+  }).join("")}</div>`;
+}
+
+function filters(rows) {
+  const count = activeFilterCount();
+  return `
+    <div class="filter-menu">
+      <button class="filter-toggle ${state.filterOpen ? "active" : ""}" onclick="toggleFilters()">${filterIcon()}<span>筛选${count ? ` ${count}` : ""}</span></button>
+      <div class="filter-popover ${state.filterOpen ? "open" : ""}">
+        <input class="search" value="${escapeAttr(state.keyword)}" oninput="setFilter('keyword', this.value)" placeholder="搜索标题">
+        <div class="filter-controls">
+          ${selectFilter("platform", "平台", unique(rows, "platform"))}
+          ${selectFilter("form", "形式", unique(rows, "form"))}
+          ${selectFilter("account", "账号类型", unique(rows, "account"))}
+          ${selectFilter("yearMonth", "年月", unique(rows.map((r) => ({ yearMonth: normalizedMonth(r) })), "yearMonth"))}
+          ${selectFilter("shell", "大场景", unique(rows, "shell"))}
+          ${selectFilter("topic", "主题", uniqueMulti(rows, "topics"))}
+          ${selectFilter("features", "结构", uniqueMulti(rows, "features"))}
+        </div>
+        <div class="filter-actions">
+          <button class="ghost-btn" onclick="resetFilters()">重置</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function selectFilter(key, label, values) {
+  return `
+    <select class="filter-select" onchange="setFilter('${key}', this.value)" aria-label="${escapeAttr(label)}">
+      <option value="">${escapeHtml(label)}</option>
+      ${values
+        .filter(Boolean)
+        .map((value) => `<option value="${escapeAttr(value)}" ${state[key] === value ? "selected" : ""}>${escapeHtml(value)}</option>`)
+        .join("")}
+    </select>
+  `;
+}
+
+function unique(rows, key) {
+  return [...new Set(rows.map((r) => r[key]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "zh-CN"));
+}
+
+function uniqueMulti(rows, key) {
+  return [...new Set(rows.flatMap((row) => splitMulti(row[key])))].sort((a, b) => a.localeCompare(b, "zh-CN"));
+}
+
+function filterRows(rows) {
+  return rows.filter((row) => {
+    const month = normalizedMonth(row);
+    return (
+      contains(row.title, state.keyword) &
+      matches(row.platform, state.platform) &
+      matches(row.form, state.form) &
+      matches(row.account, state.account) &
+      matches(month, state.yearMonth) &
+      matches(row.shell, state.shell) &
+      contains(row.topics, state.topic) &
+      contains(row.role, state.role) &
+      contains(row.features, state.features)
+    );
+  });
+}
+
+function contentTable(rows, category) {
+  const columns = IS_VIEWER_MODE ? COLUMNS.filter(([key]) => key !== "actions") : COLUMNS;
+  return `
+    <table>
+      <thead><tr>${columns.map(([, label]) => `<th>${label}</th>`).join("")}</tr></thead>
+      <tbody>
+        ${rows
+          .map(
+            (row, index) => `
+          <tr>
+            <td><span class="pill ${PLATFORM_CLASS[row.platform] || ""}">${escapeHtml(row.platform || "-")}</span></td>
+            <td><span class="cell-title" title="${escapeAttr(row.title)}">${escapeHtml(row.title)}</span></td>
+            <td>${row.videoUrl ? `<a class="view-link" href="${escapeAttr(row.videoUrl)}" target="_blank" rel="noopener noreferrer">查看</a>` : "-"}</td>
+            <td>${escapeHtml(row.publishDate || "-")}</td>
+            <td><strong>${escapeHtml(row.exposure || "-")}</strong></td>
+            <td class="like-cell">♡ ${escapeHtml(row.likes || "-")}</td>
+            <td>${escapeHtml(row.account || "-")}</td>
+            <td>${escapeHtml(row.form || "-")}</td>
+            <td>${escapeHtml(row.director || "-")}</td>
+            <td>${escapeHtml(row.editor || "-")}</td>
+            <td>${escapeHtml(row.performer || "-")}</td>
+            <td>${escapeHtml(row.shell || "-")}</td>
+            <td>${badgeText(row.topics)}</td>
+            <td>${badgeText(row.features)}</td>
+            <td>${escapeHtml(row.role || "-")}</td>
+            ${IS_VIEWER_MODE ? "" : `<td>
+              <button class="ghost-btn" onclick="editRow('${category}', ${absoluteIndex(row, category)})">编辑</button>
+              <button class="danger-btn" onclick="deleteRow('${category}', ${absoluteIndex(row, category)})">删除</button>
+            </td>`}
+          </tr>
+        `
+          )
+          .join("")}
+      </tbody>
+    </table>
+  `;
+}
+
+function badgeText(value) {
+  if (!value) return "-";
+  return value
+    .split(/[、,，]/)
+    .filter(Boolean)
+    .slice(0, 3)
+    .map((v) => `<span class="pill">${escapeHtml(v)}</span>`)
+    .join(" ");
+}
+
+function absoluteIndex(row, category) {
+  return rawData[category].rows.indexOf(row);
+}
+
+function pagination(total, totalPages) {
+  const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+  return `
+    <div class="pagination">
+      <span>共 ${total} 条</span>
+      <button class="page-btn" ${state.page === 1 ? "disabled" : ""} onclick="setPage(${state.page - 1})">‹</button>
+      ${pages.map((p) => `<button class="page-btn ${p === state.page ? "active" : ""}" onclick="setPage(${p})">${p}</button>`).join("")}
+      <button class="page-btn" ${state.page === totalPages ? "disabled" : ""} onclick="setPage(${state.page + 1})">›</button>
+      <select class="filter-select" onchange="setPageSize(this.value)">
+        ${[10, 20, 50, 100].map((size) => `<option value="${size}" ${state.pageSize === size ? "selected" : ""}>${size} 条/页</option>`).join("")}
+      </select>
+    </div>
+  `;
+}
+
+function modal(category) {
+  if (IS_VIEWER_MODE) return "";
+  const row = state.editingIndex == null ? {} : rawData[category].rows[state.editingIndex] || {};
+  return `
+    <div class="modal-mask ${state.modalOpen ? "open" : ""}" onclick="if(event.target === this) closeModal()">
+      <section class="modal">
+        <div class="modal-head">
+          <h3>${state.editingIndex == null ? "新增内容" : "编辑内容"}</h3>
+          <button class="ghost-btn" onclick="closeModal()">关闭</button>
+        </div>
+        <form id="contentForm" onsubmit="saveRow(event, '${category}')">
+          <div class="form-grid">
+            ${formField("title", "内容标题", row.title || "", true)}
+            ${formField("videoUrl", "链接", row.videoUrl || "", true)}
+            ${formField("platform", "平台", row.platform || "快手")}
+            ${formField("publishDate", "发布日期", row.publishDate || "2026-09-01")}
+            ${formField("exposure", "曝光", row.exposure || "0.0万")}
+            ${formField("likes", "点赞", row.likes || "0")}
+            ${formField("account", "账号", row.account || "营销号")}
+            ${formField("form", "形式", row.form || "自制")}
+            ${formField("director", "编导", row.director || "")}
+            ${formField("editor", "剪辑", row.editor || "")}
+            ${formField("performer", "主要演绎人员", row.performer || "")}
+            ${formField("shell", "大场景", row.shell || "")}
+            ${formField("topics", "主题", row.topics || "", true)}
+            ${formField("features", "结构", row.features || "", true)}
+            ${formField("role", "人设角色", row.role || "")}
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="ghost-btn" onclick="closeModal()">取消</button>
+            <button type="submit" class="add-btn">保存</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  `;
+}
+
+function formField(name, label, value, full = false) {
+  return `
+    <div class="field ${full ? "full" : ""}">
+      <label for="${name}">${label}</label>
+      <input id="${name}" name="${name}" value="${escapeAttr(value)}">
+    </div>
+  `;
+}
+
+function openModal(category) {
+  state.modalOpen = true;
+  state.editingIndex = null;
+  renderCategory(category);
+}
+
+function closeModal() {
+  state.modalOpen = false;
+  state.editingIndex = null;
+  renderCategory(state.route);
+}
+
+function editRow(category, index) {
+  state.modalOpen = true;
+  state.editingIndex = index;
+  renderCategory(category);
+}
+
+async function deleteRow(category, index) {
+  const id = apiIdForIndex(category, index);
+  try {
+    const response = await fetch(`/api/viral-content/${encodeURIComponent(id)}`, { method: "DELETE" });
+    if (!response.ok) throw new Error("删除失败");
+    rawData[category].rows.splice(index, 1);
+    localStorage.removeItem("viral-content-clone-rows");
+    toast("已删除，并保存到本地数据。");
+    renderCategory(category);
+  } catch (error) {
+    toast(error.message || "删除失败，请确认本地服务正在运行。");
+  }
+}
+
+async function saveRow(event, category) {
+  event.preventDefault();
+  const form = new FormData(event.target);
+  const row = Object.fromEntries(form.entries());
+  row.category = category;
+  row.image = matchImage(row.title, new Map((rawData[category].images || []).map((img) => [img.alt, img.src]))) || "";
+  try {
+    if (state.editingIndex == null) {
+      const response = await fetch(`/api/viral-content?category=${category}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(row),
+      });
+      if (!response.ok) throw new Error("保存失败");
+      rawData[category].rows.unshift(row);
+    } else {
+      const id = apiIdForIndex(category, state.editingIndex);
+      const response = await fetch(`/api/viral-content/${encodeURIComponent(id)}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(row),
+      });
+      if (!response.ok) throw new Error("保存失败");
+      rawData[category].rows[state.editingIndex] = { ...rawData[category].rows[state.editingIndex], ...row };
+    }
+    localStorage.removeItem("viral-content-clone-rows");
+    state.modalOpen = false;
+    state.editingIndex = null;
+    toast("已保存到本地数据。");
+    renderCategory(category);
+  } catch (error) {
+    toast(error.message || "保存失败，请确认本地服务正在运行。");
+  }
+}
+
+function apiIdForIndex(category, index) {
+  const row = rawData[category].rows[index] || {};
+  return row.id || row.recordId || row.record_id || `${category}-${index + 1}`;
+}
+
+function setFilter(key, value) {
+  state.drilldown = null;
+  state[key] = value;
+  state.page = 1;
+  renderCategory(state.route);
+}
+
+function toggleFilters() {
+  state.filterOpen = !state.filterOpen;
+  renderCategory(state.route);
+}
+
+function resetFilters() {
+  resetFilterState();
+  state.page = 1;
+  renderCategory(state.route);
+}
+
+function resetFilterState() {
+  for (const key of ["keyword", "platform", "form", "account", "yearMonth", "shell", "topic", "role", "features"]) {
+    state[key] = "";
+  }
+  state.drilldown = null;
+  state.filterOpen = false;
+}
+
+function setPage(page) {
+  state.page = Math.max(1, page);
+  renderCategory(state.route);
+}
+
+function setPageSize(value) {
+  state.pageSize = Number(value);
+  state.page = 1;
+  renderCategory(state.route);
+}
+
+function selectPlatform(platform) {
+  state.platform = platform;
+  state.yearMonth = "";
+  state.drilldown = { platform };
+  state.page = 1;
+  renderCategory(state.route);
+  scrollToDrilldown();
+}
+
+function selectTrendMonth(month) {
+  state.yearMonth = month;
+  state.platform = "";
+  state.drilldown = { month };
+  state.page = 1;
+  renderCategory(state.route);
+  scrollToDrilldown();
+}
+
+function selectMonthlyPlatform(month, platform) {
+  state.yearMonth = month;
+  state.platform = platform;
+  state.drilldown = { month, platform };
+  state.page = 1;
+  renderCategory(state.route);
+  scrollToDrilldown();
+}
+
+function clearDrilldown() {
+  if (state.drilldown?.month) state.yearMonth = "";
+  if (state.drilldown?.platform) state.platform = "";
+  state.drilldown = null;
+  state.page = 1;
+  renderCategory(state.route);
+}
+
+function scrollToDrilldown() {
+  requestAnimationFrame(() => {
+    document.querySelector(".drilldown-card")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+}
+
+function toast(message) {
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+async function syncFromFeishu(category) {
+  toast("正在从飞书读取数据...");
+  try {
+    const response = await fetch(`/api/viral-content/sync?category=${category}`, { method: "POST" });
+    const payload = await response.json();
+    if (!payload.ok) throw new Error(payload.message || "同步失败");
+    localStorage.removeItem("viral-content-clone-rows");
+    rawData = normalizeData(payload.data, { useSavedRows: false });
+    state.page = 1;
+    resetFilterState();
+    renderCategory(category);
+    const count = payload.counts?.[category] ?? rawData[category].rows.length;
+    toast(`同步完成：${CATEGORY_LABELS[category]} ${count} 条`);
+  } catch (error) {
+    toast(error.message || "同步失败，请检查飞书配置。");
+  }
+}
+
+function metricNumber(value) {
+  if (!value) return 0;
+  const text = String(value).replace(/,/g, "").trim();
+  const num = Number.parseFloat(text);
+  if (!Number.isFinite(num)) return 0;
+  if (text.includes("万")) return num;
+  if (/k$/i.test(text)) return num / 10;
+  return num / 10000;
+}
+
+function sum(values) {
+  return values.reduce((acc, n) => acc + n, 0);
+}
+
+function formatWan(value) {
+  return `${value.toFixed(1)}万`;
+}
+
+function formatShort(value) {
+  if (typeof value === "string") return value.replace("万", "w");
+  return `${Number(value).toFixed(1)}w`;
+}
+
+function formatLikeShort(value) {
+  const text = String(value || "");
+  if (text.includes("万")) return text.replace("万", "w");
+  const n = Number(text.replace(/,/g, ""));
+  if (Number.isFinite(n) & n >= 1000) return `${(n / 1000).toFixed(1)}k`;
+  return text || "-";
+}
+
+function gridLines(width, height, left, right, top, bottom, steps, maxValue, suffix) {
+  const chartH = height - top - bottom;
+  return Array.from({ length: steps + 1 }, (_, index) => {
+    const value = (maxValue * (steps - index)) / steps;
+    const y = top + (chartH * index) / steps;
+    const label = suffix === "w" ? `${value.toFixed(0)}w` : value.toFixed(0);
+    return `
+      <line class="grid-line" x1="${left}" x2="${width - right}" y1="${y}" y2="${y}"></line>
+      <text class="y-label" x="${left - 8}" y="${y + 4}" text-anchor="end">${label}</text>
+    `;
+  }).join("");
+}
+
+function linePath(points) {
+  if (!points.length) return "";
+  return points.map(([x, y], index) => `${index === 0 ? "M" : "L"} ${x} ${y}`).join(" ");
+}
+
+function emptyChart() {
+  return `<div class="empty-chart">暂无统计数据</div>`;
+}
+
+function splitMulti(value) {
+  return String(value || "")
+    .split(/[、,，;；\n]+/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function truncate(value, length) {
+  const text = String(value || "");
+  return text.length > length ? `${text.slice(0, length - 1)}...` : text;
+}
+
+function normalizedMonth(row) {
+  const text = String(row.publishDate || "");
+  const match = text.match(/(\d{2,4})\D+(\d{1,2})/);
+  if (!match) return text.slice(0, 7);
+  let year = Number(match[1]);
+  const month = Number(match[2]);
+  if (year < 100) year += 2000;
+  if (!Number.isFinite(year) || !Number.isFinite(month)) return text.slice(0, 7);
+  return `${year}-${String(month).padStart(2, "0")}`;
+}
+
+function matches(value, target) {
+  return !target || value === target;
+}
+
+function contains(value, target) {
+  return !target || String(value || "").toLowerCase().includes(String(target).toLowerCase());
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function escapeAttr(value) {
+  return escapeHtml(value).replace(/`/g, "&#096;");
+}
+
+function jsArg(value) {
+  return JSON.stringify(String(value ?? ""));
+}
+
+function activeFilterCount() {
+  return ["keyword", "platform", "form", "account", "yearMonth", "shell", "topic", "role", "features"].filter((key) => state[key]).length;
+}
+
+function metricIcon(type) {
+  if (type === "thumb") {
+    return `<svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h3Zm2 10V9.5l4.1-6.2c.7-1 2.3-.6 2.3.7v4.1H20a2 2 0 0 1 2 2.4l-1.2 7.5a2.4 2.4 0 0 1-2.4 2H9Z" fill="currentColor"/></svg>`;
+  }
+  return `<svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c5.2 0 8.6 4.3 9.7 6a1.8 1.8 0 0 1 0 2c-1.1 1.7-4.5 6-9.7 6s-8.6-4.3-9.7-6a1.8 1.8 0 0 1 0-2C3.4 9.3 6.8 5 12 5Zm0 2C7.8 7 5 10.3 4 12c1 1.7 3.8 5 8 5s7-3.3 8-5c-1-1.7-3.8-5-8-5Zm0 2.3a2.7 2.7 0 1 1 0 5.4 2.7 2.7 0 0 1 0-5.4Z" fill="currentColor"/></svg>`;
+}
+
+function filterIcon() {
+  return `<svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5C4 5.7 4.7 5 5.5 5h13c.8 0 1.5.7 1.5 1.5 0 .4-.2.8-.4 1.1L15 13v4.4c0 .5-.3.9-.8 1.1l-3 1.3c-.7.3-1.5-.2-1.5-1V13L4.4 7.6A1.6 1.6 0 0 1 4 6.5Z" fill="currentColor"/></svg>`;
+}
+
+    </script>
+  </body>
+</html>
