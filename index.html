@@ -816,7 +816,13 @@ button {
 }
 
 .topic-item {
+  cursor: pointer;
   outline: none;
+  transition: opacity 150ms ease;
+}
+
+.topic-item:hover {
+  opacity: 0.84;
 }
 
 .topic-item:hover .topic-track,
@@ -7601,8 +7607,7 @@ function topicChart(items) {
           const click = `selectTopic(${jsArg(item.name)})`;
           const detail = `${item.name} · ${formatShort(formatWan(item.exposure))} · ${item.count} 条 · 曝光最高：${item.top?.title || "-"}`;
           return `
-            <g class="topic-item chart-clickable ${selected ? "active" : ""}" role="button" tabindex="0" aria-label="${escapeAttr(detail)}" onclick='${click}' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${click}}">
-              <title>${escapeHtml(detail)}</title>
+            <g class="topic-item ${selected ? "active" : ""}" role="button" tabindex="0" aria-label="${escapeAttr(detail)}" onclick='${click}' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${click}}">
               <text class="topic-label" x="${left - 12}" y="${y + h * 0.68}" text-anchor="end">${escapeHtml(label)}</text>
             <rect class="topic-track" x="${left}" y="${y}" width="${chartW}" height="${h}" rx="5"></rect>
             <rect class="topic-bar" x="${left}" y="${y}" width="${w}" height="${h}" rx="5"></rect>
