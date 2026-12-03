@@ -356,6 +356,26 @@ button {
   color: #db2777;
 }
 
+.pill.platform-muted {
+  background: #f1f3f5;
+  color: #59636e;
+}
+
+.pill.category-dingpen {
+  background: #eaf4ff;
+  color: #245b91;
+}
+
+.pill.category-huangyou {
+  background: #fff7d6;
+  color: #765813;
+}
+
+.pill.scene-pill {
+  background: #e2e6eb;
+  color: #46515d;
+}
+
 .crew {
   display: grid;
   gap: 3px;
@@ -666,6 +686,24 @@ button {
   overflow: visible;
 }
 
+.chart-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-width: thin;
+}
+
+.chart-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.chart-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #cbd5e1;
+}
+
 .platform-chart,
 .trend-chart,
 .monthly-platform-chart {
@@ -673,11 +711,12 @@ button {
 }
 
 .trend-chart {
-  min-height: 300px;
+  height: 316px;
+  min-height: 316px;
 }
 
 .monthly-platform-chart {
-  height: 360px;
+  height: 426px;
 }
 
 .topic-chart {
@@ -776,6 +815,24 @@ button {
   fill: #f1f5f9;
 }
 
+.topic-item {
+  outline: none;
+}
+
+.topic-item:hover .topic-track,
+.topic-item:focus-visible .topic-track {
+  fill: #e2e8f0;
+}
+
+.topic-item.active .topic-bar {
+  fill: #db2777;
+}
+
+.topic-item:focus-visible .topic-bar {
+  stroke: #be185d;
+  stroke-width: 2;
+}
+
 .topic-bar {
   fill: #6366f1;
 }
@@ -840,6 +897,10 @@ button {
 }
 
 .scene-section {
+  margin-top: 24px;
+}
+
+.topic-section {
   margin-top: 24px;
 }
 
@@ -6966,8 +7027,8 @@ function buildOverviewText(category, stats) {
     "爆款排行榜 TOP10",
     "爆款趋势",
     "月度平台曝光分布",
-    "热门主题",
     "热门场景",
+    "热门主题",
     "内容列表",
   ].join("\n");
 }
@@ -7108,7 +7169,9 @@ function renderCategory(category) {
           <div class="card-head">
             <h3 class="card-title">爆款趋势</h3>
           </div>
-          <div class="card-body">${trendLineChart(stats.months)}</div>
+          <div class="card-body">
+            <div class="chart-scroll trend-scroll">${trendLineChart(stats.months)}</div>
+          </div>
         </div>
       </section>
 
@@ -7117,23 +7180,25 @@ function renderCategory(category) {
           <h3 class="card-title">月度平台曝光分布</h3>
           <p class="card-subtitle">各月份平台曝光结构</p>
         </div>
-        <div class="card-body">${monthlyPlatformChart(stats.monthlyPlatforms)}</div>
+        <div class="card-body">
+          <div class="chart-scroll monthly-scroll">${monthlyPlatformChart(stats.monthlyPlatforms)}</div>
+        </div>
       </section>
 
       ${drilldownPanel(filtered)}
-
-      <section class="card">
-        <div class="card-head">
-          <h3 class="card-title">热门主题</h3>
-        </div>
-        <div class="card-body">${topicChart(stats.topics.length ? stats.topics : stats.scenes)}</div>
-      </section>
 
       <section class="card scene-section">
         <div class="card-head">
           <h3 class="card-title">热门场景</h3>
         </div>
         <div class="card-body">${sceneCards(stats.scenes)}</div>
+      </section>
+
+      <section class="card topic-section">
+        <div class="card-head">
+          <h3 class="card-title">热门主题</h3>
+        </div>
+        <div class="card-body">${topicChart(stats.topics)}</div>
       </section>
 
       <section class="card table-card">
@@ -7196,8 +7261,25 @@ function rankRow(item, index, showCategory) {
   const image = item.image || "";
   const platformClass = PLATFORM_CLASS[item.platform] || "";
   const tags = showCategory
-    ? [CATEGORY_LABELS[item.category], item.platform]
-    : [item.platform, item.shell, item.topics || item.role].filter(Boolean);
+    ? [
+        {
+          label: CATEGORY_LABELS[item.category],
+          className: item.category === "dingpen" ? "category-dingpen" : "category-huangyou",
+        },
+        { label: item.platform, className: "platform-muted" },
+        {
+          label: item.account === "小号" ? "小号" : item.shell || "小号",
+          className: "scene-pill",
+        },
+      ]
+    : [
+        { label: item.platform, className: platformClass },
+        {
+          label: item.account === "小号" ? "小号" : item.shell || "小号",
+          className: "scene-pill",
+        },
+        { label: item.topics || item.role, className: "" },
+      ].filter((tag) => tag.label);
   return `
     <a class="rank-row ${medal}" href="${escapeAttr(item.videoUrl || "#")}" target="_blank" rel="noopener noreferrer" title="${escapeAttr(item.title)}">
       <div class="rank-no">${index + 1}</div>
@@ -7206,7 +7288,7 @@ function rankRow(item, index, showCategory) {
         <div class="rank-title">${escapeHtml(item.title)}</div>
         <div class="meta-line">
           ${tags
-            .map((tag) => `<span class="pill ${tag === item.platform ? platformClass : ""}">${escapeHtml(tag)}</span>`)
+            .map((tag) => `<span class="pill ${tag.className}">${escapeHtml(tag.label)}</span>`)
             .join("")}
         </div>
       </div>
@@ -7226,7 +7308,13 @@ function buildStats(rows) {
     totalExposure,
     totalLikes,
     platforms: groupStats(rows, "platform"),
-    scenes: groupStatsWithFallback(rows, "shell", "未填写场景"),
+    scenes: groupStats(
+      rows.map((row) => ({
+        ...row,
+        shell: row.account === "小号" || !row.shell ? "小号" : row.shell,
+      })),
+      "shell"
+    ),
     topics: groupExpandedStats(rows, "topics"),
     months: groupStats(rows.map((r) => ({ ...r, yearMonth: normalizedMonth(r) })), "yearMonth"),
     monthlyPlatforms: buildMonthlyPlatformStats(rows),
@@ -7310,51 +7398,40 @@ function platformBarChart(items) {
 function trendLineChart(months) {
   const ordered = months.slice().filter((m) => m.name).sort((a, b) => a.name.localeCompare(b.name));
   if (!ordered.length) return emptyChart();
-  const width = 760;
-  const dense = ordered.length > 8;
-  const height = dense ? 392 : 300;
-  const left = 62;
-  const right = 54;
+  const left = 48;
+  const right = 24;
+  const slot = 60;
+  const width = Math.max(760, left + right + ordered.length * slot);
+  const height = 316;
   const top = 28;
-  const bottom = dense ? 132 : 66;
+  const bottom = 62;
   const chartW = width - left - right;
   const chartH = height - top - bottom;
-  const maxExposure = Math.max(...ordered.map((item) => item.exposure), 1);
   const maxCount = Math.max(...ordered.map((item) => item.count), 1);
-  const x = (index) => left + (ordered.length === 1 ? chartW / 2 : (chartW * index) / (ordered.length - 1));
-  const yExposure = (value) => top + chartH - (value / maxExposure) * chartH;
-  const yCount = (value) => top + chartH - (value / maxCount) * chartH;
-  const exposurePoints = ordered.map((item, index) => [x(index), yExposure(item.exposure)]);
+  const axisMax = Math.max(4, Math.ceil(maxCount / 4) * 4);
+  const x = (index) => left + slot * index + slot / 2;
+  const yCount = (value) => top + chartH - (value / axisMax) * chartH;
   const countPoints = ordered.map((item, index) => [x(index), yCount(item.count)]);
-  const exposurePath = linePath(exposurePoints);
   const countPath = linePath(countPoints);
-  const areaPath = `${exposurePath} L ${exposurePoints.at(-1)[0]} ${top + chartH} L ${exposurePoints[0][0]} ${top + chartH} Z`;
   return `
-    <svg class="chart trend-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="爆款趋势">
-      ${gridLines(width, height, left, right, top, bottom, 4, maxExposure, "w")}
-      <text class="axis-name" x="12" y="18">曝光量</text>
-      <text class="axis-name right" x="${width - 50}" y="18">内容数</text>
-      <path class="exposure-area" d="${areaPath}"></path>
-      <path class="trend-line exposure-line" d="${exposurePath}"></path>
+    <svg class="chart trend-chart" width="${width}" style="width:${width}px;max-width:none" viewBox="0 0 ${width} ${height}" role="img" aria-label="爆款趋势，按月展示内容数量">
+      ${gridLines(width, height, left, right, top, bottom, 4, axisMax, "")}
+      <text class="axis-name" x="12" y="18">内容数</text>
       <path class="trend-line count-line" d="${countPath}"></path>
-      ${exposurePoints.map(([px, py], index) => `<circle class="point exposure-point chart-clickable ${state.drilldown?.month === ordered[index].name && !state.drilldown?.platform ? "active" : ""}" cx="${px}" cy="${py}" r="5" onclick='selectTrendMonth(${jsArg(ordered[index].name)})'></circle>`).join("")}
-      ${countPoints.map(([px, py], index) => `<circle class="point count-point chart-clickable" cx="${px}" cy="${py}" r="4" onclick='selectTrendMonth(${jsArg(ordered[index].name)})'></circle>`).join("")}
+      ${countPoints
+        .map(
+          ([px, py], index) => `
+            <circle class="point count-point chart-clickable ${state.drilldown?.month === ordered[index].name && !state.drilldown?.platform ? "active" : ""}" cx="${px}" cy="${py}" r="5" onclick='selectTrendMonth(${jsArg(ordered[index].name)})'>
+              <title>${escapeHtml(ordered[index].name)} · ${ordered[index].count} 条内容</title>
+            </circle>`
+        )
+        .join("")}
       ${ordered
         .map((item, index) => {
           const px = x(index);
-          if (!dense) {
-            return `<text class="x-label chart-label-clickable" x="${px}" y="${height - 42}" text-anchor="middle" onclick='selectTrendMonth(${jsArg(item.name)})'>${escapeHtml(item.name)}</text>`;
-          }
-          const labelY = height - (index % 2 === 0 ? 86 : 44);
-          return `<text class="x-label trend-month-label chart-label-clickable" x="${px}" y="${labelY}" text-anchor="end" transform="rotate(-42 ${px} ${labelY})" onclick='selectTrendMonth(${jsArg(item.name)})'>${escapeHtml(item.name)}</text>`;
+          return `<text class="x-label trend-month-label chart-label-clickable" x="${px}" y="${height - 24}" text-anchor="middle" onclick='selectTrendMonth(${jsArg(item.name)})'>${escapeHtml(item.name)}</text>`;
         })
         .join("")}
-      <g class="legend">
-        <rect x="${width / 2 - 82}" y="${height - 20}" width="10" height="10" rx="2" fill="#6366f1"></rect>
-        <text x="${width / 2 - 66}" y="${height - 11}">曝光量</text>
-        <rect x="${width / 2 + 12}" y="${height - 20}" width="10" height="10" rx="2" fill="#f59e0b"></rect>
-        <text x="${width / 2 + 28}" y="${height - 11}">内容数</text>
-      </g>
     </svg>
   `;
 }
@@ -7398,12 +7475,12 @@ function monthlyPlatformChart(data) {
   const months = data.months || [];
   const platforms = data.platforms || [];
   if (!months.length || !platforms.length) return emptyChart();
-  const width = 980;
-  const height = 360;
+  const width = Math.max(980, 96 + months.length * 58);
+  const height = 426;
   const left = 62;
   const right = 28;
-  const top = 30;
-  const bottom = 84;
+  const top = 44;
+  const bottom = 86;
   const chartW = width - left - right;
   const chartH = height - top - bottom;
   const max = Math.max(...months.map((month) => month.exposure), 1);
@@ -7413,15 +7490,15 @@ function monthlyPlatformChart(data) {
     .map((platform, index) => {
       const x = left + index * 92;
       return `
-        <rect x="${x}" y="${height - 20}" width="10" height="10" rx="2" fill="${MONTHLY_PLATFORM_COLORS[platform.name] || "#c4b5fd"}"></rect>
-        <text x="${x + 16}" y="${height - 11}">${escapeHtml(platform.name)}</text>
+        <rect x="${x}" y="${height - 18}" width="10" height="10" rx="2" fill="${MONTHLY_PLATFORM_COLORS[platform.name] || "#c4b5fd"}"></rect>
+        <text x="${x + 16}" y="${height - 9}">${escapeHtml(platform.name)}</text>
       `;
     })
     .join("");
   return `
-    <svg class="chart monthly-platform-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="月度平台曝光分布">
+    <svg class="chart monthly-platform-chart" width="${width}" style="width:${width}px;max-width:none" viewBox="0 0 ${width} ${height}" role="img" aria-label="月度平台曝光分布">
       ${gridLines(width, height, left, right, top, bottom, 4, max, "w")}
-      <text class="axis-name" x="12" y="18">曝光量</text>
+      <text class="axis-name" x="12" y="${top - 12}">曝光量</text>
       ${months
         .map((month, monthIndex) => {
           const x = left + slot * monthIndex + (slot - barW) / 2;
@@ -7437,7 +7514,7 @@ function monthlyPlatformChart(data) {
             .join("");
           return `
             ${segments}
-            <text class="x-label chart-label-clickable" x="${x + barW / 2}" y="${height - 58}" text-anchor="end" transform="rotate(-38 ${x + barW / 2} ${height - 58})" onclick='selectTrendMonth(${jsArg(month.name)})'>${escapeHtml(month.name)}</text>
+            <text class="x-label chart-label-clickable" x="${x + barW / 2}" y="${height - 52}" text-anchor="middle" onclick='selectTrendMonth(${jsArg(month.name)})'>${escapeHtml(month.name)}</text>
           `;
         })
         .join("")}
@@ -7451,6 +7528,9 @@ function drilldownPanel(rows) {
   const totalExposure = sum(rows.map((row) => metricNumber(row.exposure)));
   const totalLikes = sum(rows.map((row) => metricNumber(row.likes)));
   const title = drilldownTitle();
+  const drilldownRows = state.drilldown?.topic
+    ? rows.slice().sort((a, b) => metricNumber(b.exposure) - metricNumber(a.exposure)).slice(0, 1)
+    : rows.slice(0, 6);
   return `
     <section class="card drilldown-card">
       <div class="card-head drilldown-head">
@@ -7462,7 +7542,7 @@ function drilldownPanel(rows) {
       </div>
       <div class="card-body">
         <div class="drilldown-list">
-          ${rows.slice(0, 6).map((row) => drilldownItem(row)).join("") || `<div class="empty-chart">暂无内容</div>`}
+          ${drilldownRows.map((row) => drilldownItem(row)).join("") || `<div class="empty-chart">暂无内容</div>`}
         </div>
       </div>
     </section>
@@ -7490,6 +7570,7 @@ function drilldownItem(row) {
 }
 
 function drilldownTitle() {
+  if (state.drilldown?.topic) return `主题 · ${state.drilldown.topic}`;
   if (state.drilldown?.month && state.drilldown?.platform) return `${state.drilldown.month} · ${state.drilldown.platform}`;
   if (state.drilldown?.month) return `${state.drilldown.month}`;
   if (state.drilldown?.platform) return `${state.drilldown.platform}`;
@@ -7497,7 +7578,7 @@ function drilldownTitle() {
 }
 
 function topicChart(items) {
-  const ordered = items.slice(0, 18).sort((a, b) => a.exposure - b.exposure);
+  const ordered = items.slice().sort((a, b) => b.exposure - a.exposure).slice(0, 18);
   if (!ordered.length) return emptyChart();
   const width = 900;
   const height = Math.max(280, ordered.length * 40 + 40);
@@ -7516,11 +7597,17 @@ function topicChart(items) {
           const h = Math.max(12, rowH * 0.52);
           const w = Math.max(6, (item.exposure / max) * chartW);
           const label = truncate(item.name || "-", 12);
+          const selected = state.drilldown?.topic === item.name;
+          const click = `selectTopic(${jsArg(item.name)})`;
+          const detail = `${item.name} · ${formatShort(formatWan(item.exposure))} · ${item.count} 条 · 曝光最高：${item.top?.title || "-"}`;
           return `
-            <text class="topic-label" x="${left - 12}" y="${y + h * 0.68}" text-anchor="end">${escapeHtml(label)}</text>
+            <g class="topic-item chart-clickable ${selected ? "active" : ""}" role="button" tabindex="0" aria-label="${escapeAttr(detail)}" onclick='${click}' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${click}}">
+              <title>${escapeHtml(detail)}</title>
+              <text class="topic-label" x="${left - 12}" y="${y + h * 0.68}" text-anchor="end">${escapeHtml(label)}</text>
             <rect class="topic-track" x="${left}" y="${y}" width="${chartW}" height="${h}" rx="5"></rect>
             <rect class="topic-bar" x="${left}" y="${y}" width="${w}" height="${h}" rx="5"></rect>
             <text class="topic-value" x="${Math.min(left + w + 8, width - 80)}" y="${y + h * 0.68}">${formatShort(formatWan(item.exposure))}</text>
+            </g>
           `;
         })
         .join("")}
@@ -7871,9 +7958,18 @@ function selectMonthlyPlatform(month, platform) {
   scrollToDrilldown();
 }
 
+function selectTopic(topic) {
+  state.topic = topic;
+  state.drilldown = { topic };
+  state.page = 1;
+  renderCategory(state.route);
+  scrollToDrilldown();
+}
+
 function clearDrilldown() {
   if (state.drilldown?.month) state.yearMonth = "";
   if (state.drilldown?.platform) state.platform = "";
+  if (state.drilldown?.topic) state.topic = "";
   state.drilldown = null;
   state.page = 1;
   renderCategory(state.route);
